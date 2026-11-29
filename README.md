@@ -98,6 +98,10 @@ dist/
 
 当前生成器处理 `main.js` 和 `renderer.js`。独立的崩溃页面脚本 `crash.js` 不在处理范围内，因此崩溃页面仍可能显示英文。
 
+## 来源与开源许可
+
+本项目基础词库和生成器改编自：[Johnserf-Seed](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack)
+
 ## 反馈与贡献
 
 遇到漏译或安装问题，请在 Issue 中提供 GitHub Desktop 版本、界面位置、截图或完整报错。欢迎通过 Pull Request 补充 [`zh-CN.json`](locales/zh-CN.json)。[提交反馈](https://github.com/kakbga/desktop-tool/issues)
