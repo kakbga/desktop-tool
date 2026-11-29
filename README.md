@@ -14,7 +14,7 @@
 | --- | ---: |
 | 匹配的不同文案 | 1942 条 |
 | 实际文本替换 | 2531 处 |
-| 待审核候选 | 等待自动同步 |
+| 待审核候选 | 137 条 |
 | 目标版本 | 3.7.1 |
 | 当前状态 | 汉化测试版 |
 <!-- localization-stats:end -->
@@ -36,7 +36,7 @@ GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方稳定版。�
 <!-- localization-history:start -->
 | GitHub Desktop 版本 | 安装说明 | 下载 |
 | --- | --- | --- |
-| 工作流首次同步后自动更新 | [安装或恢复](#安装或恢复) | — |
+| 暂无历史版本 | — | — |
 <!-- localization-history:end -->
 
 ## 快速开始
