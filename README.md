@@ -40,11 +40,12 @@ GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方稳定版自�
 
 ## 历史版本
 
-以下列出最新版本之外最多 4 个仍提供汉化 ZIP 的历史版本。
+以下列出最新版本和最多 4 个仍提供汉化 ZIP 的历史版本。
 
 <!-- localization-history:start -->
 | GitHub Desktop 版本 | 安装说明 | 下载 |
 | --- | --- | --- |
+| 3.7.1（最新） | [安装或恢复](#安装或恢复) | [下载 ZIP](https://github.com/kakbga/desktop-tool/releases/download/desktop-3.7.1-zh-CN/GitHubDesktop-3.7.1-zh-CN.zip) |
 | 暂无历史版本 | — | — |
 <!-- localization-history:end -->
 
