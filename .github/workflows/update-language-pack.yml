@@ -56,7 +56,6 @@ jobs:
             Write-Host "发现尚未发布的 GitHub Desktop $version，将开始生成。"
           }
       - uses: actions/checkout@v7
-        if: steps.version-check.outputs.skip != 'true'
       - uses: actions/setup-node@v7
         if: steps.version-check.outputs.skip != 'true'
         with:
@@ -104,4 +103,64 @@ jobs:
           } else {
             gh release create $tag $zip --repo $env:REPOSITORY --title "GitHub Desktop $env:UPSTREAM_VERSION 简体中文包" --notes "适用于 GitHub Desktop $env:UPSTREAM_VERSION 的 Windows x64 简体中文包。下载 ZIP 后解压，运行 install.cmd 安装。"
             if ($LASTEXITCODE -ne 0) { throw '创建 GitHub Release 失败。' }
+          }
+      - name: Sync localization statistics to README
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          UPSTREAM_VERSION: ${{ steps.version-check.outputs.version }}
+          SKIP_GENERATION: ${{ steps.version-check.outputs.skip }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if ($env:SKIP_GENERATION -eq 'true') {
+            $tag = "desktop-$env:UPSTREAM_VERSION-zh-CN"
+            $downloadDirectory = Join-Path $env:RUNNER_TEMP 'existing-release'
+            New-Item -ItemType Directory -Path $downloadDirectory -Force | Out-Null
+            gh release download $tag --repo $env:REPOSITORY --pattern "GitHubDesktop-$env:UPSTREAM_VERSION-zh-CN.zip" --dir $downloadDirectory
+            if ($LASTEXITCODE -ne 0) { throw '下载现有 Release 汉化包以读取统计数据失败。' }
+            $extractDirectory = Join-Path $downloadDirectory 'extracted'
+            Expand-Archive -LiteralPath (Join-Path $downloadDirectory "GitHubDesktop-$env:UPSTREAM_VERSION-zh-CN.zip") -DestinationPath $extractDirectory
+            $reportFile = Get-ChildItem -LiteralPath $extractDirectory -Recurse -File -Filter 'translation-report.json' | Select-Object -First 1
+            if ($null -eq $reportFile) { throw '现有 Release 汉化包中找不到 translation-report.json。' }
+            $reportPath = $reportFile.FullName
+          } else {
+            $reportPath = "dist/app-$env:UPSTREAM_VERSION/translation-report.json"
+          }
+          if (-not (Test-Path -LiteralPath $reportPath)) { throw "找不到翻译统计报告：$reportPath" }
+          $report = Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+          $uniqueCount = @($report.applied | ForEach-Object { $_.text } | Sort-Object -Unique).Count
+          $replacementCount = 0
+          foreach ($file in $report.files.PSObject.Properties) { $replacementCount += [int]$file.Value.occurrences }
+
+          $block = @"
+          <!-- localization-stats:start -->
+          | 项目 | 数量 |
+          | --- | ---: |
+          | 匹配的不同文案 | $uniqueCount 条 |
+          | 实际文本替换 | $replacementCount 处 |
+          | 目标版本 | $env:UPSTREAM_VERSION |
+          | 当前状态 | 汉化测试版 |
+          <!-- localization-stats:end -->
+          "@
+          $block = $block.Trim()
+          $readmePath = 'README.md'
+          $readme = Get-Content -LiteralPath $readmePath -Raw -Encoding UTF8
+          $pattern = '(?s)<!-- localization-stats:start -->.*?<!-- localization-stats:end -->'
+          if ([regex]::Matches($readme, $pattern).Count -ne 1) { throw 'README.md 中的汉化统计标记缺失或重复。' }
+          $updated = [regex]::Replace($readme, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $block }, 1)
+          [IO.File]::WriteAllText($readmePath, $updated, [Text.UTF8Encoding]::new($false))
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "更新 GitHub Desktop $env:UPSTREAM_VERSION 汉化统计"
+            if ($LASTEXITCODE -ne 0) { throw '提交 README 汉化统计失败。' }
+            git push origin "HEAD:$env:REF_NAME"
+            if ($LASTEXITCODE -ne 0) { throw '推送 README 汉化统计失败。' }
+          } else {
+            $LASTEXITCODE = 0
+            Write-Host 'README 汉化统计没有变化，无需提交。'
           }
