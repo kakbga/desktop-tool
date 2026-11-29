@@ -45,8 +45,7 @@ GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方稳定版自�
 <!-- localization-history:start -->
 | GitHub Desktop 版本 | 安装说明 | 下载 |
 | --- | --- | --- |
-| 3.7.1（最新） | [安装或恢复](#安装或恢复) | [下载 ZIP](https://github.com/kakbga/desktop-tool/releases/download/desktop-3.7.1-zh-CN/GitHubDesktop-3.7.1-zh-CN.zip) |
-| 暂无历史版本 | — | — |
+| 3.7.1（最新） | [安装或恢复](https://github.com/kakbga/desktop-tool#安装或恢复) | [下载 ZIP](https://github.com/kakbga/desktop-tool/releases/download/desktop-3.7.1-zh-CN/GitHubDesktop-3.7.1-zh-CN.zip) |
 <!-- localization-history:end -->
 
 ## 本地构建
