@@ -3,9 +3,8 @@
 [![生成汉化包](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml/badge.svg?branch=main)](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-本仓库提供 Windows 版 GitHub Desktop 的简体中文词典和汉化包生成工具。生成包需要与你的 GitHub Desktop 版本及原始程序文件完全匹配。
+本仓库提供 Windows 版 GitHub Desktop 的简体中文词典和汉化包生成工具以及客户端制作的简体中文汉化补丁。
 
-仓库 ZIP 是工具源码，**不是可直接安装的汉化包**。生成的包保存在 `dist/`，不会提交到仓库。
 
 ## 汉化统计
 
@@ -23,9 +22,9 @@
 
 统计数据由 GitHub Actions 从对应版本的翻译报告同步；版本未更新时读取当前 Release 中的报告，不会重新打包。
 
-## 获取预生成包
+## 快速开始
 
-GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方稳定版。若当前版本已有对应汉化包 Release，就跳过生成；发现新版本时才下载、生成并发布到 [Releases](https://github.com/kakbga/desktop-tool/releases)。打开最新版本的 Release，下载 `GitHubDesktop-版本号-zh-CN.zip` 后解压即可使用。手动运行工作流时可启用 `force`，强制重建并更新同版本 Release（例如词典有更新时）。Actions 运行记录中的 **Artifacts** 也会保留副本 30 天。
+GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方稳定版自动更新打包。若当前版本已有对应汉化包 Release，就跳过生成；发现新版本时才下载、生成并发布到 [Releases](https://github.com/kakbga/desktop-tool/releases)。打开最新版本的 Release，下载 `GitHubDesktop-版本号-zh-CN.zip` 后解压即可使用。手动运行工作流时可启用 `force`，强制重建并更新同版本 Release（例如词典有更新时）。Actions 运行记录中的 **Artifacts** 也会保留副本 30 天。
 
 [查看所有 Releases](https://github.com/kakbga/desktop-tool/releases) · [查看 GitHub Actions 运行记录](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml)
 
@@ -39,7 +38,7 @@ GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方稳定版。�
 | 暂无历史版本 | — | — |
 <!-- localization-history:end -->
 
-## 快速开始
+## 本地构建
 
 ### 生成汉化包
 
