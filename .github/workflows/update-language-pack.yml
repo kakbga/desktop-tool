@@ -138,20 +138,29 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw '读取汉化包 Release 列表失败。' }
           $LASTEXITCODE = 0
           $releases = @((($releaseJsonLines -join "`n") | ConvertFrom-Json))
+          $currentRelease = $null
           $historyCandidates = @(
             foreach ($release in $releases) {
               $versionMatch = [regex]::Match($release.tag_name, '^desktop-(\d+\.\d+\.\d+)-zh-CN$')
               if (-not $release.draft -and -not $release.prerelease -and $versionMatch.Success) {
                 $version = [version]$versionMatch.Groups[1].Value
                 $assetName = "GitHubDesktop-$version-zh-CN.zip"
-                if ($version -lt [version]$env:UPSTREAM_VERSION -and @($release.assets | ForEach-Object { $_.name }) -contains $assetName) {
-                  [pscustomobject]@{ Version = $version; Tag = $release.tag_name }
+                if (@($release.assets | ForEach-Object { $_.name }) -contains $assetName) {
+                  if ($version -eq [version]$env:UPSTREAM_VERSION) {
+                    [void]($currentRelease = [pscustomobject]@{ Version = $version; Tag = $release.tag_name })
+                  } elseif ($version -lt [version]$env:UPSTREAM_VERSION) {
+                    [pscustomobject]@{ Version = $version; Tag = $release.tag_name }
+                  }
                 }
               }
             }
           )
+          if ($null -eq $currentRelease) { throw "Release 中找不到当前版本 $env:UPSTREAM_VERSION 的汉化 ZIP。" }
           $history = @($historyCandidates | Sort-Object Version -Descending | Select-Object -First 4)
           $historyRows = @()
+          $currentVersion = $currentRelease.Version.ToString()
+          $currentDownloadUrl = "https://github.com/$env:REPOSITORY/releases/download/$($currentRelease.Tag)/GitHubDesktop-$currentVersion-zh-CN.zip"
+          $historyRows += "| $currentVersion（最新） | [安装或恢复](https://github.com/$env:REPOSITORY#安装或恢复) | [下载 ZIP]($currentDownloadUrl) |"
           foreach ($item in $history) {
             $version = $item.Version.ToString()
             $downloadUrl = "https://github.com/$env:REPOSITORY/releases/download/$($item.Tag)/GitHubDesktop-$version-zh-CN.zip"
