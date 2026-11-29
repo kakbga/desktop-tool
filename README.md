@@ -14,13 +14,30 @@
 | --- | ---: |
 | 匹配的不同文案 | 等待自动同步 |
 | 实际文本替换 | 等待自动同步 |
+| 待审核候选 | 等待自动同步 |
 | 目标版本 | 等待自动同步 |
 | 当前状态 | 汉化测试版 |
 <!-- localization-stats:end -->
 
-> 以上数据为实际匹配与替换数量，不代表已经实现或验证了 100% 汉化覆盖。
+> 以上数据随版本更新实际匹配与替换数量，不代表已经实现或验证了 100% 汉化覆盖。
 
 统计数据由 GitHub Actions 从对应版本的翻译报告同步；版本未更新时读取当前 Release 中的报告，不会重新打包。
+
+## 获取预生成包
+
+GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方稳定版。若当前版本已有对应汉化包 Release，就跳过生成；发现新版本时才下载、生成并发布到 [Releases](https://github.com/kakbga/desktop-tool/releases)。打开最新版本的 Release，下载 `GitHubDesktop-版本号-zh-CN.zip` 后解压即可使用。手动运行工作流时可启用 `force`，强制重建并更新同版本 Release（例如词典有更新时）。Actions 运行记录中的 **Artifacts** 也会保留副本 30 天。
+
+[查看所有 Releases](https://github.com/kakbga/desktop-tool/releases) · [查看 GitHub Actions 运行记录](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml)
+
+## 历史版本
+
+以下列出最新版本之外最多 4 个仍提供汉化 ZIP 的历史版本。
+
+<!-- localization-history:start -->
+| GitHub Desktop 版本 | 安装说明 | 下载 |
+| --- | --- | --- |
+| 工作流首次同步后自动更新 | [安装或恢复](#安装或恢复) | — |
+<!-- localization-history:end -->
 
 ## 快速开始
 
@@ -80,12 +97,6 @@ dist/
 `translation-report.json` 记录了本次命中的词条、替换次数和待审核候选，便于复核生成结果。
 
 当前生成器处理 `main.js` 和 `renderer.js`。独立的崩溃页面脚本 `crash.js` 不在处理范围内，因此崩溃页面仍可能显示英文。
-
-## 获取预生成包
-
-GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方稳定版。若当前版本已有对应汉化包 Release，就跳过生成；发现新版本时才下载、生成并发布到 [Releases](https://github.com/kakbga/desktop-tool/releases)。打开最新版本的 Release，下载 `GitHubDesktop-版本号-zh-CN.zip` 后解压即可使用。手动运行工作流时可启用 `force`，强制重建并更新同版本 Release（例如词典有更新时）。Actions 运行记录中的 **Artifacts** 也会保留副本 30 天。
-
-[查看所有 Releases](https://github.com/kakbga/desktop-tool/releases) · [查看 GitHub Actions 运行记录](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml)
 
 ## 反馈与贡献
 
