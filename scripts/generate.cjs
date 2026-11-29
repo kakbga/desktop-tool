@@ -2,7 +2,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
-const { candidates, parse, visit, sourceLookup, acornVersion } = require('./javascript.cjs')
+const { candidates, parse, visit, acornVersion } = require('./javascript.cjs')
 
 const projectRoot = path.resolve(__dirname, '..')
 const hash = data => crypto.createHash('sha256').update(data).digest('hex')
@@ -51,7 +51,7 @@ function pendingCandidate(value, origin, displayFragment) {
   return /[a-z][a-z] (?:[A-Za-z]|$)|^[A-Z][a-z]+(?: [A-Z][a-z]+)*[.!?…]?$/.test(value)
 }
 
-function patch(source, mapFile, dictionary, { translationAuthor, translationAuthorUrl } = {}) {
+function patch(source, mapFile, dictionary) {
   const { ast, list } = candidates(source, mapFile)
   const edits = [], pending = new Map(), applied = new Map()
   for (const { node, value, origin, ancestors, displayFragment } of list) {
@@ -77,30 +77,6 @@ function patch(source, mapFile, dictionary, { translationAuthor, translationAuth
     else applied.set(key, { text: value, translation: entry.translation, source: origin.source, occurrences: 1 })
   }
   const occurrences = edits.length
-  const customizations = []
-  if (translationAuthor) {
-    const lookup = sourceLookup(mapFile)
-    visit(ast, node => {
-      if (node.type !== 'CallExpression' || node.callee.type !== 'MemberExpression' || node.callee.computed || node.callee.property.name !== 'createElement') return
-      if (lookup(node.loc.start)?.source !== 'app/src/ui/about/about.tsx' || node.arguments[0]?.value !== 'div') return
-      const props = node.arguments[1]
-      if (props?.type !== 'ObjectExpression' || !props.properties.some(p => p.key.name === 'className' && p.value.value === 'terms-and-license-container')) return
-      const links = []
-      visit(node, child => {
-        if (child.type !== 'CallExpression' || child.arguments[0]?.type !== 'Identifier') return
-        const properties = child.arguments[1]?.properties
-        if (properties?.some(p => p.key.name === 'uri' && p.value.value === 'https://gh.io/copilot-for-desktop-transparency')) links.push(child.arguments[0])
-      })
-      if (links.length !== 1) throw new Error('未找到关于页面的链接入口，无法添加汉化作者链接。已停止生成。')
-      const createElement = source.slice(node.callee.start, node.callee.end)
-      const linkButton = source.slice(links[0].start, links[0].end)
-      const credit = `${createElement}("p",{className:"no-padding terms-and-license"},"汉化作者：",${createElement}(${linkButton},{uri:${JSON.stringify(translationAuthorUrl)}},${JSON.stringify(translationAuthor)}))`
-      node.arguments.push(parse(credit).body[0].expression)
-      edits.push({ start: node.end - 1, end: node.end - 1, replacement: ',' + credit })
-      customizations.push({ type: 'about-credit', author: translationAuthor, url: translationAuthorUrl })
-    })
-    if (customizations.length !== 1) throw new Error('未找到唯一的关于页面，无法添加汉化作者。已停止生成。')
-  }
   let result = source
   edits.sort((a,b) => b.start - a.start)
   for (let i = 0; i < edits.length; i++) {
@@ -109,7 +85,7 @@ function patch(source, mapFile, dictionary, { translationAuthor, translationAuth
     result = result.slice(0, edit.start) + edit.replacement + result.slice(edit.end)
   }
   if (astJSON(ast) !== astJSON(parse(result))) throw new Error('翻译后的程序结构校验失败，已停止生成。')
-  return { result, occurrences, applied: [...applied.values()], pending: [...pending.values()], customizations }
+  return { result, occurrences, applied: [...applied.values()], pending: [...pending.values()] }
 }
 
 function generate({ app, output, dictionaryPath = path.join(projectRoot, 'locales', 'zh-CN.json') }) {
@@ -125,32 +101,26 @@ function generate({ app, output, dictionaryPath = path.join(projectRoot, 'locale
   if (destination === input || destination.startsWith(input + path.sep) || input.startsWith(destination + path.sep)) throw new Error('输出目录不能覆盖输入目录。')
   const dictionaryData = fs.readFileSync(dictionaryPath)
   const dictionary = loadDictionary(dictionaryPath)
-  const { translationAuthor, translationAuthorUrl } = JSON.parse(dictionaryData)
-  if (typeof translationAuthor !== 'string' || !translationAuthor.trim() || translationAuthor.length > 80 || /[\x00-\x1f]/.test(translationAuthor)) throw new Error('请在词典中填写有效的 translationAuthor 汉化作者名称。')
-  try {
-    if (typeof translationAuthorUrl !== 'string' || new URL(translationAuthorUrl).protocol !== 'https:') throw new Error()
-  } catch { throw new Error('请在词典中填写有效的 translationAuthorUrl 汉化作者 HTTPS 主页链接。') }
-  const report = { version: metadata.version, locale: 'zh-CN', translationAuthor, translationAuthorUrl, dictionaryEntries: dictionary.size, parserVersion: acornVersion, files: {}, applied: [], pendingCandidates: [], customizations: [] }
+  const report = { version: metadata.version, locale: 'zh-CN', dictionaryEntries: dictionary.size, parserVersion: acornVersion, files: {}, applied: [], pendingCandidates: [] }
   const artifacts = new Map()
   for (const file of files) {
     const original = fs.readFileSync(path.join(input, file))
-    const result = patch(original.toString('utf8'), path.join(input, file + '.map'), dictionary, { translationAuthor: file === 'renderer.js' ? translationAuthor : undefined, translationAuthorUrl })
+    const result = patch(original.toString('utf8'), path.join(input, file + '.map'), dictionary)
     if (!result.occurrences) throw new Error(`${file} 未匹配到翻译。请检查版本和词典，已停止生成。`)
     report.files[file] = { originalSha256: hash(original), translatedSha256: hash(result.result), occurrences: result.occurrences }
     report.applied.push(...result.applied.map(x=>({file,...x})))
     report.pendingCandidates.push(...result.pending.map(x=>({file,...x})))
-    report.customizations.push(...result.customizations.map(x=>({file,...x})))
     artifacts.set(path.join('resources', 'app', file), result.result)
     const license = file + '.LICENSE.txt'
     if (fs.existsSync(path.join(input, license))) artifacts.set(path.join('resources', 'app', license), fs.readFileSync(path.join(input, license)))
   }
-  const manifest = { schemaVersion: 1, product: 'GitHub Desktop', version: metadata.version, locale: 'zh-CN', translationAuthor, translationAuthorUrl, dictionarySha256: hash(dictionaryData), files: report.files }
+  const manifest = { schemaVersion: 1, product: 'GitHub Desktop', version: metadata.version, locale: 'zh-CN', dictionarySha256: hash(dictionaryData), files: report.files }
   artifacts.set('manifest.json', json(manifest))
   artifacts.set('translation-report.json', json(report))
   artifacts.set('pending-ui-strings.json', json(report.pendingCandidates))
   const occurrences = Object.values(report.files).reduce((n,x)=>n+x.occurrences,0)
   const unique = new Set(report.applied.map(x=>x.text)).size
-  artifacts.set('README.txt', `GitHub Desktop ${metadata.version} 简体中文汉化包\r\n汉化作者：${translationAuthor}\r\n\r\n本包包含 ${unique} 条不同文案，共替换 ${occurrences} 处。\r\n仍有未翻译的文案；pending-ui-strings.json 是待审核候选清单。\r\n\r\n安装：正常退出 GitHub Desktop 后，双击 install.cmd。\r\n更新已安装的汉化：先双击本包 restore.cmd，再双击 install.cmd。\r\n恢复：正常退出 GitHub Desktop 后，双击 restore.cmd。\r\n只支持版本和原文件校验值均匹配的安装，不可混用其他版本。\r\n安装脚本会先备份，重复安装不会覆盖原版备份。\r\n`)
+  artifacts.set('README.txt', `GitHub Desktop ${metadata.version} 简体中文汉化包\r\n\r\n本包包含 ${unique} 条不同文案，共替换 ${occurrences} 处。\r\n仍有未翻译的文案；pending-ui-strings.json 是待审核候选清单。\r\n\r\n安装：正常退出 GitHub Desktop 后，双击 install.cmd。\r\n更新已安装的汉化：先双击本包 restore.cmd，再双击 install.cmd。\r\n恢复：正常退出 GitHub Desktop 后，双击 restore.cmd。\r\n只支持版本和原文件校验值均匹配的安装，不可混用其他版本。\r\n安装脚本会先备份，重复安装不会覆盖原版备份。\r\n`)
   for (const file of ['install.ps1', 'restore.ps1', 'package-common.ps1', 'install.cmd', 'restore.cmd']) artifacts.set(file, fs.readFileSync(path.join(projectRoot, 'scripts', file)))
   artifacts.set('LICENSE', fs.readFileSync(path.join(projectRoot, 'LICENSE')))
   // Generate and validate everything before creating any output file.
