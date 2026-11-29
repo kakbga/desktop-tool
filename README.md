@@ -24,7 +24,7 @@
 
 ## 自动构建
 
-GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方稳定版自动更新打包。若当前版本已有对应汉化包 Release，就跳过生成；发现新版本时才下载、生成并发布到 [Releases](https://github.com/kakbga/desktop-tool/releases)。打开最新版本的 Release，下载 `GitHubDesktop-版本号-zh-CN.zip` 后解压即可使用。手动运行工作流时可启用 `force`，强制重建并更新同版本 Release（例如词典有更新时）。Actions 运行记录中的 **Artifacts** 也会保留副本 30 天。
+GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方最新稳定版自动更新打包。若当前版本已有对应汉化包 Release，就跳过生成；发现新版本时才下载、生成并发布到 [Releases](https://github.com/kakbga/desktop-tool/releases)。打开最新版本的 Release，下载 `GitHubDesktop-版本号-zh-CN.zip` 后解压即可使用。手动运行工作流时可启用 `force`，强制重建并更新同版本 Release（例如词典有更新时）。Actions 运行记录中的 **Artifacts** 也会保留副本 30 天。
 
 [查看所有 Releases发布版本](https://github.com/kakbga/desktop-tool/releases) & [查看 GitHub Actions 运行记录](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml)
 
