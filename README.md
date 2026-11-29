@@ -20,13 +20,23 @@
 
 > 以上数据随版本更新实际匹配与替换数量，不代表已经实现或验证了 100% 汉化覆盖。
 
-统计数据由 GitHub Actions 从对应版本的翻译报告同步；版本未更新时读取当前 Release 中的报告，不会重新打包。
+统计数据由 GitHub Actions 从对应版本的翻译报告同步；版本未更新时读取当前 Release 中的报告。
 
 ## 快速开始
 
 GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方稳定版自动更新打包。若当前版本已有对应汉化包 Release，就跳过生成；发现新版本时才下载、生成并发布到 [Releases](https://github.com/kakbga/desktop-tool/releases)。打开最新版本的 Release，下载 `GitHubDesktop-版本号-zh-CN.zip` 后解压即可使用。手动运行工作流时可启用 `force`，强制重建并更新同版本 Release（例如词典有更新时）。Actions 运行记录中的 **Artifacts** 也会保留副本 30 天。
 
 [查看所有 Releases](https://github.com/kakbga/desktop-tool/releases) · [查看 GitHub Actions 运行记录](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml)
+
+
+## 安装或恢复
+
+1. 正常退出 GitHub Desktop。
+2. 解压对应版本的汉化包，进入 `app-版本号` 文件夹。
+3. 双击 `install.cmd` 安装，然后重新启动 GitHub Desktop。
+4. 要恢复英文界面，双击同一文件夹中的 `restore.cmd`。
+
+安装无需管理员权限。安装脚本会校验版本和原始文件，并备份原版。更新同一版本的汉化时，先运行旧包中的 `restore.cmd`，再用新包的 `install.cmd`。不要混用不同版本的包。
 
 ## 历史版本
 
@@ -56,15 +66,6 @@ dist/
 ├── app-版本号/                         # 解压后的汉化包
 └── GitHubDesktop-版本号-zh-CN.zip      # 可分发的 ZIP
 ```
-
-### 安装或恢复
-
-1. 正常退出 GitHub Desktop。
-2. 解压对应版本的汉化包，进入 `app-版本号` 文件夹。
-3. 双击 `install.cmd` 安装，然后重新启动 GitHub Desktop。
-4. 要恢复英文界面，双击同一文件夹中的 `restore.cmd`。
-
-安装无需管理员权限。安装脚本会校验版本和原始文件，并备份原版。更新同一版本的汉化时，先运行旧包中的 `restore.cmd`，再用新包的 `install.cmd`。不要混用不同版本的包。
 
 ## 审核和补充翻译
 
