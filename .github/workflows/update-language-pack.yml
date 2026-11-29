@@ -24,8 +24,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Download and extract official stable Windows package
@@ -41,7 +41,7 @@ jobs:
           UPSTREAM_APP_PATH: ${{ steps.upstream.outputs.appPath }}
         run: ./scripts/generate.ps1 -AppPath $env:UPSTREAM_APP_PATH
       - name: Upload language pack and translation report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: GitHubDesktop-${{ steps.upstream.outputs.version }}-zh-CN
           path: dist/GitHubDesktop-*-zh-CN.zip
