@@ -33,6 +33,12 @@ function loadDictionary(file) {
   const entries = new Map()
   for (const entry of data.entries) {
     if (typeof entry.text !== 'string' || !entry.text || typeof entry.translation !== 'string' || !Array.isArray(entry.sources) || !entry.sources.length || entry.sources.some(x => typeof x !== 'string' || !x.startsWith('app/src/'))) throw new Error(`翻译条目无效：${entry.text}`)
+    if (entry.sourceTranslations !== undefined && (
+      typeof entry.sourceTranslations !== 'object' ||
+      entry.sourceTranslations === null ||
+      Array.isArray(entry.sourceTranslations) ||
+      Object.entries(entry.sourceTranslations).some(([source, translation]) => !entry.sources.includes(source) || typeof translation !== 'string')
+    )) throw new Error(`词条按来源设置的翻译无效：${entry.text}`)
     if (entries.has(entry.text)) throw new Error(`翻译词典重复：${entry.text}`)
     entries.set(entry.text, entry)
   }
@@ -65,16 +71,17 @@ function patch(source, mapFile, dictionary) {
     }
     // Tagged templates can interpret their raw strings as code, selectors, etc.
     if (node.type === 'TemplateElement' && taggedTemplate(ancestors)) continue
+    const translation = entry.sourceTranslations?.[origin.source] ?? entry.translation
     const replacement = node.type === 'TemplateElement'
-      ? entry.translation.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${').replace(/\r/g, '\\r').replace(/\n/g, '\\n')
-      : JSON.stringify(entry.translation)
+      ? translation.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${').replace(/\r/g, '\\r').replace(/\n/g, '\\n')
+      : JSON.stringify(translation)
     edits.push({ start: node.start, end: node.end, replacement })
-    if (node.type === 'TemplateElement') node.value.cooked = entry.translation
-    else node.value = entry.translation
+    if (node.type === 'TemplateElement') node.value.cooked = translation
+    else node.value = translation
     const key = `${value}\0${origin.source}`
     const previous = applied.get(key)
     if (previous) previous.occurrences++
-    else applied.set(key, { text: value, translation: entry.translation, source: origin.source, occurrences: 1 })
+    else applied.set(key, { text: value, translation, source: origin.source, occurrences: 1 })
   }
   const occurrences = edits.length
   let result = source
