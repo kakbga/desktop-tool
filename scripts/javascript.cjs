@@ -63,6 +63,11 @@ function sourceLookup(mapPath) {
 }
 
 const displayKeys = new Set(['label', 'title', 'description', 'placeholder', 'aria-label', 'ariaLabel', 'tooltip', 'tooltipText', 'message', 'detail', 'buttonLabel', 'okButtonText', 'cancelButtonText', 'submitButtonText', 'secondaryText', 'subtitle', 'text', 'summary', 'emptyText', 'actionLabel', 'loadingMessage', 'progressDescription', 'hint', 'accessibilityLabel'])
+const translatedDisplaySources = new Set([
+  'app/src/lib/copilot-error.ts',
+  'app/src/lib/progress/lfs.ts',
+  'app/src/lib/format-date.ts',
+])
 function displayFragment(node, parent, ancestors) {
   const expression = node.type === 'TemplateElement' ? parent : node
   const call = node.type === 'TemplateElement' ? ancestors[ancestors.length - 2] : parent
@@ -74,7 +79,8 @@ function eligible(node, parent, ancestors, origin) {
   if (!origin || !/^app\/src\//.test(origin.source)) return false
   const value = node.type === 'TemplateElement' ? node.value.cooked : node.value
   if (!['Literal', 'TemplateElement'].includes(node.type) || typeof value !== 'string') return false
-  if (!value.trim() || (!/[A-Za-z]/.test(value) && !['(', ')', ' ('].includes(value))) return false
+  const copilotErrorPeriod = origin.source === 'app/src/lib/copilot-error.ts' && value === '.'
+  if (!value.trim() || (!/[A-Za-z]/.test(value) && !['(', ')', ' ('].includes(value) && !copilotErrorPeriod)) return false
   // This locale is consumed only by the app's relative-time display formatter.
   if (origin.source === 'app/src/lib/format-relative.ts' && value === 'en-US' && parent?.type === 'CallExpression' && parent.arguments[0] === node) return true
   // CI descriptions return display labels; API conclusion values and switch cases stay unchanged.
@@ -94,7 +100,7 @@ function eligible(node, parent, ancestors, origin) {
     if (displayKeys.has(key)) return true
     if (['id', 'name', 'className', 'type', 'role', 'value', 'href', 'src', 'command', 'event', 'accelerator', 'key', 'action', 'data-testid'].includes(key)) return false
   }
-  return /^app\/src\/ui\//.test(origin.source) || /^app\/src\/(?:lib\/menu|main-process\/menu)/.test(origin.source)
+  return /^app\/src\/ui\//.test(origin.source) || /^app\/src\/(?:lib\/menu|main-process\/menu)/.test(origin.source) || translatedDisplaySources.has(origin.source)
 }
 
 function candidates(source, mapPath) {
