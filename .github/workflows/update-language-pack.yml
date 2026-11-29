@@ -41,7 +41,10 @@ jobs:
           "version=$version" >> $env:GITHUB_OUTPUT
 
           gh release view $tag --repo $env:REPOSITORY *> $null
-          $releaseExists = $LASTEXITCODE -eq 0
+          $releaseViewExitCode = $LASTEXITCODE
+          $releaseExists = $releaseViewExitCode -eq 0
+          # A missing release is expected for a new version; clear gh's exit code so pwsh succeeds.
+          $LASTEXITCODE = 0
           if ($env:FORCE -eq 'true') {
             "skip=false" >> $env:GITHUB_OUTPUT
             Write-Host "已启用强制生成：GitHub Desktop $version。"
