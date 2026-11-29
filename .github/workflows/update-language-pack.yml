@@ -2,18 +2,17 @@ name: Generate latest Chinese language pack
 
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild and republish even if this version already exists
+        required: false
+        type: boolean
+        default: false
   schedule:
-    - cron: '0 2 * * 1'
-  push:
-    branches: [main]
-    paths:
-      - 'locales/**'
-      - 'scripts/**'
-      - 'package.json'
-      - '.github/workflows/update-language-pack.yml'
+    - cron: '0 0 * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: latest-language-pack
@@ -24,26 +23,82 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
+      - name: Check official stable version and existing release
+        id: version-check
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          $officialTag = gh api repos/desktop/desktop/releases/latest --jq .tag_name
+          $versionMatch = [regex]::Match($officialTag, '^(?:release-)?(\d+\.\d+\.\d+)$')
+          if ($LASTEXITCODE -ne 0 -or -not $versionMatch.Success) {
+            throw "无法从 GitHub Desktop 官方稳定版信息中读取版本号：$officialTag"
+          }
+          $version = $versionMatch.Groups[1].Value
+          $tag = "desktop-$version-zh-CN"
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+          gh release view $tag --repo $env:REPOSITORY *> $null
+          $releaseExists = $LASTEXITCODE -eq 0
+          if ($env:FORCE -eq 'true') {
+            "skip=false" >> $env:GITHUB_OUTPUT
+            Write-Host "已启用强制生成：GitHub Desktop $version。"
+          } elseif ($releaseExists) {
+            "skip=true" >> $env:GITHUB_OUTPUT
+            Write-Host "GitHub Desktop $version 已有对应 Release，跳过生成。手动运行时可启用 force 重新生成。"
+          } else {
+            "skip=false" >> $env:GITHUB_OUTPUT
+            Write-Host "发现尚未发布的 GitHub Desktop $version，将开始生成。"
+          }
       - uses: actions/checkout@v7
+        if: steps.version-check.outputs.skip != 'true'
       - uses: actions/setup-node@v7
+        if: steps.version-check.outputs.skip != 'true'
         with:
           node-version: '22'
       - name: Download and extract official stable Windows package
         id: upstream
+        if: steps.version-check.outputs.skip != 'true'
         shell: pwsh
         run: |
           $source = ./scripts/download-latest.ps1 -Destination "$env:RUNNER_TEMP/upstream"
           "version=$($source.Version)" >> $env:GITHUB_OUTPUT
           "appPath=$($source.AppPath)" >> $env:GITHUB_OUTPUT
       - name: Generate and validate translations
+        if: steps.version-check.outputs.skip != 'true'
         shell: pwsh
         env:
           UPSTREAM_APP_PATH: ${{ steps.upstream.outputs.appPath }}
         run: ./scripts/generate.ps1 -AppPath $env:UPSTREAM_APP_PATH
       - name: Upload language pack and translation report
+        if: steps.version-check.outputs.skip != 'true'
         uses: actions/upload-artifact@v6
         with:
           name: GitHubDesktop-${{ steps.upstream.outputs.version }}-zh-CN
           path: dist/GitHubDesktop-*-zh-CN.zip
           if-no-files-found: error
           retention-days: 30
+      - name: Publish language pack to GitHub Releases
+        if: steps.version-check.outputs.skip != 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_VERSION: ${{ steps.upstream.outputs.version }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          $tag = "desktop-$env:UPSTREAM_VERSION-zh-CN"
+          $zip = "dist/GitHubDesktop-$env:UPSTREAM_VERSION-zh-CN.zip"
+          if (-not (Test-Path -LiteralPath $zip)) { throw "找不到生成的 ZIP：$zip" }
+
+          gh release view $tag --repo $env:REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release edit $tag --repo $env:REPOSITORY --title "GitHub Desktop $env:UPSTREAM_VERSION 简体中文包" --notes "适用于 GitHub Desktop $env:UPSTREAM_VERSION 的 Windows x64 简体中文包。下载 ZIP 后解压，运行 install.cmd 安装。"
+            if ($LASTEXITCODE -ne 0) { throw '更新 GitHub Release 信息失败。' }
+            gh release upload $tag $zip --repo $env:REPOSITORY --clobber
+            if ($LASTEXITCODE -ne 0) { throw '上传汉化包到 GitHub Release 失败。' }
+          } else {
+            gh release create $tag $zip --repo $env:REPOSITORY --title "GitHub Desktop $env:UPSTREAM_VERSION 简体中文包" --notes "适用于 GitHub Desktop $env:UPSTREAM_VERSION 的 Windows x64 简体中文包。下载 ZIP 后解压，运行 install.cmd 安装。"
+            if ($LASTEXITCODE -ne 0) { throw '创建 GitHub Release 失败。' }
+          }
