@@ -29,8 +29,11 @@ try {
 } finally { [Console]::OutputEncoding = $previousEncoding }
 $output = Join-Path $project 'dist'
 if ($OutputDirectory) { $output = $OutputDirectory }
-foreach ($directory in @(Get-ChildItem -LiteralPath $output -Directory -Filter 'app-*')) {
-    $zip = Join-Path $output "GitHubDesktop-$($directory.Name.Substring(4))-zh-CN.zip"
-    Compress-Archive -LiteralPath $directory.FullName -DestinationPath $zip -Force
-    Write-Host "压缩包：$zip"
-}
+$directory = Get-ChildItem -LiteralPath $output -Directory -Filter 'app-*' |
+    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'manifest.json') } |
+    Sort-Object { (Get-Item -LiteralPath (Join-Path $_.FullName 'manifest.json')).LastWriteTimeUtc } -Descending |
+    Select-Object -First 1
+if ($null -eq $directory) { throw "生成目录中找不到有效的翻译包：$output" }
+$zip = Join-Path $output "GitHubDesktop-$($directory.Name.Substring(4))-zh-CN.zip"
+Compress-Archive -LiteralPath $directory.FullName -DestinationPath $zip -Force
+Write-Host "压缩包：$zip"
