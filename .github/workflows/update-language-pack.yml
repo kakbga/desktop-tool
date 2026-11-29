@@ -130,8 +130,34 @@ jobs:
           if (-not (Test-Path -LiteralPath $reportPath)) { throw "找不到翻译统计报告：$reportPath" }
           $report = Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
           $uniqueCount = @($report.applied | ForEach-Object { $_.text } | Sort-Object -Unique).Count
+          $pendingCount = @($report.pendingCandidates).Count
           $replacementCount = 0
           foreach ($file in $report.files.PSObject.Properties) { $replacementCount += [int]$file.Value.occurrences }
+
+          $releaseJsonLines = gh api "repos/$env:REPOSITORY/releases?per_page=100"
+          if ($LASTEXITCODE -ne 0) { throw '读取汉化包 Release 列表失败。' }
+          $LASTEXITCODE = 0
+          $releases = @((($releaseJsonLines -join "`n") | ConvertFrom-Json))
+          $historyCandidates = @(
+            foreach ($release in $releases) {
+              $versionMatch = [regex]::Match($release.tag_name, '^desktop-(\d+\.\d+\.\d+)-zh-CN$')
+              if (-not $release.draft -and -not $release.prerelease -and $versionMatch.Success) {
+                $version = [version]$versionMatch.Groups[1].Value
+                $assetName = "GitHubDesktop-$version-zh-CN.zip"
+                if ($version -lt [version]$env:UPSTREAM_VERSION -and @($release.assets | ForEach-Object { $_.name }) -contains $assetName) {
+                  [pscustomobject]@{ Version = $version; Tag = $release.tag_name }
+                }
+              }
+            }
+          )
+          $history = @($historyCandidates | Sort-Object Version -Descending | Select-Object -First 4)
+          $historyRows = @()
+          foreach ($item in $history) {
+            $version = $item.Version.ToString()
+            $downloadUrl = "https://github.com/$env:REPOSITORY/releases/download/$($item.Tag)/GitHubDesktop-$version-zh-CN.zip"
+            $historyRows += "| $version | [安装或恢复](https://github.com/$env:REPOSITORY#安装或恢复) | [下载 ZIP]($downloadUrl) |"
+          }
+          if ($historyRows.Count -eq 0) { $historyRows = @('| 暂无历史版本 | — | — |') }
 
           $block = @"
           <!-- localization-stats:start -->
@@ -139,6 +165,7 @@ jobs:
           | --- | ---: |
           | 匹配的不同文案 | $uniqueCount 条 |
           | 实际文本替换 | $replacementCount 处 |
+          | 待审核候选 | $pendingCount 条 |
           | 目标版本 | $env:UPSTREAM_VERSION |
           | 当前状态 | 汉化测试版 |
           <!-- localization-stats:end -->
@@ -149,6 +176,17 @@ jobs:
           $pattern = '(?s)<!-- localization-stats:start -->.*?<!-- localization-stats:end -->'
           if ([regex]::Matches($readme, $pattern).Count -ne 1) { throw 'README.md 中的汉化统计标记缺失或重复。' }
           $updated = [regex]::Replace($readme, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $block }, 1)
+          $historyBlock = @"
+          <!-- localization-history:start -->
+          | GitHub Desktop 版本 | 安装说明 | 下载 |
+          | --- | --- | --- |
+          $($historyRows -join [Environment]::NewLine)
+          <!-- localization-history:end -->
+          "@
+          $historyBlock = $historyBlock.Trim()
+          $historyPattern = '(?s)<!-- localization-history:start -->.*?<!-- localization-history:end -->'
+          if ([regex]::Matches($updated, $historyPattern).Count -ne 1) { throw 'README.md 中的历史版本标记缺失或重复。' }
+          $updated = [regex]::Replace($updated, $historyPattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $historyBlock }, 1)
           [IO.File]::WriteAllText($readmePath, $updated, [Text.UTF8Encoding]::new($false))
 
           git config user.name 'github-actions[bot]'
