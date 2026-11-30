@@ -132,7 +132,7 @@ desktop-tool/
 
 当前生成器处理 `main.js` 和 `renderer.js`。独立的崩溃页面脚本 `crash.js` 不在处理范围内，因此崩溃页面仍可能显示英文。
 
-## 来源与开源许可
+## 来源与许可
 
 本项目基础词库和生成器改编自：[Johnserf-Seed](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack)
 
