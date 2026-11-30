@@ -18,7 +18,7 @@
 | 当前状态 | 汉化测试版 |
 <!-- localization-stats:end -->
 
-> 以上数据随版本更新实际匹配与替换数量，不代表已经实现或验证了 100% 汉化覆盖，这些待审核候选大多是错误提示、调试日志、代码片段或带变量的半句话，例如 Unable to resolve repository creation destination、`ResizeObserver loop completed...`、`Executing 、 as it is outside the bounds`。还有 GitHub Desktop、Copilot、Git 等产品名和技术名词。它们是生成器筛出来供审核的候选，不代表 137 条都是用户界面上漏翻的完整文案。
+> 以上数据随版本更新实际匹配与替换数量，不代表已经实现或验证了 100% 汉化覆盖，这些待审核候选大多是错误提示、调试日志、代码片段或带变量的半句话，例如 Unable to resolve repository creation destination、ResizeObserver loop completed...、Executing 、 as it is outside the bounds,还有 GitHub Desktop、Copilot、Git 等产品名和技术名词。它们是生成器筛出来供审核的候选，不代表 137 条都是用户界面上漏翻的完整文案。
 
 统计数据由 GitHub Actions 从对应版本的翻译报告同步；版本未更新时读取当前 Release 中的报告。
 
