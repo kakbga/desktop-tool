@@ -182,6 +182,10 @@ jobs:
           $block = $block.Trim()
           $readmePath = 'README.md'
           $readme = Get-Content -LiteralPath $readmePath -Raw -Encoding UTF8
+          $badgePattern = '(?m)^\[!\[GitHub Desktop \d+\.\d+\.\d+\]\(https://img\.shields\.io/badge/GitHub_Desktop-\d+\.\d+\.\d+-blue\)\]\(https://github\.com/[^/\s]+/[^/\s]+/releases/tag/desktop-\d+\.\d+\.\d+-zh-CN\)\r?$'
+          if ([regex]::Matches($readme, $badgePattern).Count -ne 1) { throw 'README.md 中的 GitHub Desktop 版本徽章缺失或重复。' }
+          $badgeLine = "[![GitHub Desktop $env:UPSTREAM_VERSION](https://img.shields.io/badge/GitHub_Desktop-$env:UPSTREAM_VERSION-blue)](https://github.com/$env:REPOSITORY/releases/tag/desktop-$env:UPSTREAM_VERSION-zh-CN)"
+          $readme = [regex]::Replace($readme, $badgePattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $badgeLine }, 1)
           $pattern = '(?s)<!-- localization-stats:start -->.*?<!-- localization-stats:end -->'
           if ([regex]::Matches($readme, $pattern).Count -ne 1) { throw 'README.md 中的汉化统计标记缺失或重复。' }
           $updated = [regex]::Replace($readme, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $block }, 1)
