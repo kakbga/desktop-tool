@@ -176,7 +176,7 @@ jobs:
           | 实际文本替换 | $replacementCount 处 |
           | 待审核候选 | $pendingCount 条 |
           | 目标版本 | $env:UPSTREAM_VERSION |
-          | 当前状态 | 汉化测试版 |
+          | 当前状态 | 汉化稳定版 |
           <!-- localization-stats:end -->
           "@
           $block = $block.Trim()
