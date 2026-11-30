@@ -1,7 +1,7 @@
 # GitHub Desktop 简体中文汉化工具
 
 [![GitHub Desktop 3.7.1](https://img.shields.io/badge/GitHub_Desktop-3.7.1-blue)](https://github.com/kakbga/desktop-tool/releases/tag/desktop-3.7.1-zh-CN)
-[![生成汉化包](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml/badge.svg?branch=main)](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml)
+[![GitHub Actions](https://img.shields.io/github/actions/workflow/status/kakbga/desktop-tool/update-language-pack.yml?branch=main&label=GitHub%20Actions&logo=github)](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 本仓库提供 Windows 版 GitHub Desktop 的简体中文词典和汉化包生成工具以及客户端制作的简体中文汉化补丁。
