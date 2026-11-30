@@ -1,6 +1,6 @@
 # GitHub Desktop 简体中文汉化工具
 
-[![GitHub Desktop 3.7.1](https://img.shields.io/badge/GitHub_Desktop-3.7.1-blue)](/tag/desktop-3.7.1-zh-CN)
+[![GitHub Desktop 3.7.1](https://img.shields.io/badge/GitHub_Desktop-3.7.1-blue)](https://github.com/kakbga/desktop-tool/releases/tag/desktop-3.7.1-zh-CN)
 [![生成汉化包](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml/badge.svg?branch=main)](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
