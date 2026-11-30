@@ -5,6 +5,40 @@
 
 本仓库提供 Windows 版 GitHub Desktop 的简体中文词典和汉化包生成工具以及客户端制作的简体中文汉化补丁。
 
+## 目录结构
+
+```text
+desktop-tool/
+├── .github/
+│   └── workflows/
+│       └── update-language-pack.yml  # 定时检查版本、生成并发布汉化包
+├── locales/
+│   └── zh-CN.json                    # 简体中文词典
+├── scripts/
+│   ├── vendor/
+│   │   ├── acorn.cjs                 # JavaScript 语法解析器
+│   │   └── acorn.LICENSE             # 解析器许可证
+│   ├── build-latest.ps1              # 下载后解包并生成最新版本汉化包
+│   ├── download-latest.ps1           # 下载官方 Windows x64 稳定版
+│   ├── generate.cjs                  # 扫描程序文件、替换文案并生成报告
+│   ├── generate.ps1                  # 本地生成流程入口
+│   ├── install.cmd                   # 汉化包内安装脚本模板
+│   ├── install.ps1                   # 安装汉化并备份原文件
+│   ├── javascript.cjs                # JavaScript 文案识别与源码映射
+│   ├── package-common.ps1            # 安装和恢复共用逻辑
+│   ├── restore.cmd                   # 汉化包内恢复脚本模板
+│   └── restore.ps1                   # 恢复原版程序文件
+├── dist/                             # 本地生成的汉化包和 ZIP（不会提交）
+├── work/                             # 远程下载和解包时创建（不会提交）
+├── generate.cmd                      # 使用本机已安装版本生成
+├── generate-latest.cmd               # 下载官方最新稳定版并生成
+├── install.cmd                       # 安装入口模板
+├── restore.cmd                       # 恢复入口模板
+├── package.json                      # 项目信息及 Node.js 版本要求
+├── LICENSE                           # 项目许可证
+└── README.md                         # 项目说明
+```
+
 
 ## 汉化统计
 
