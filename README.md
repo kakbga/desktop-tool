@@ -65,7 +65,7 @@ dist/
 ├── app-版本号/                         # 解压后的汉化包
 └── GitHubDesktop-版本号-zh-CN.zip      # 可分发的 ZIP
 ```
-
+<!--
 ## 目录结构
 
 ```text
@@ -99,7 +99,7 @@ desktop-tool/
 ├── LICENSE                           # 项目许可证
 └── README.md                         # 项目说明
 ```
-
+-->
 
 ## 审核和补充翻译
 
