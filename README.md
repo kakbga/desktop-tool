@@ -1,6 +1,6 @@
 # GitHub Desktop 简体中文汉化工具
 
-[![GitHub Desktop 3.7.1](https://img.shields.io/badge/GitHub_Desktop-3.7.1-blue)](https://github.com/kakbga/desktop-tool/releases/tag/desktop-3.7.1-zh-CN)
+[![GitHub Desktop 3.7.2](https://img.shields.io/badge/GitHub_Desktop-3.7.2-blue)](https://github.com/kakbga/desktop-tool/releases/tag/desktop-3.7.2-zh-CN)
 [![GitHub Actions](https://img.shields.io/github/actions/workflow/status/kakbga/desktop-tool/update-language-pack.yml?branch=main&label=GitHub%20Actions&logo=github)](https://github.com/kakbga/desktop-tool/actions/workflows/update-language-pack.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933)](https://nodejs.org/zh-cn/download)
@@ -15,7 +15,7 @@
 | 匹配的不同文案 | 1942 条 |
 | 实际文本替换 | 2531 处 |
 | 待审核候选 | 137 条 |
-| 目标版本 | 3.7.1 |
+| 目标版本 | 3.7.2 |
 | 当前状态 | 汉化稳定版 |
 <!-- localization-stats:end -->
 
@@ -46,7 +46,8 @@ GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方最新稳定�
 <!-- localization-history:start -->
 | GitHub Desktop 版本 | 安装说明 | 下载 |
 | --- | --- | --- |
-| 3.7.1（最新） | [安装或恢复](https://github.com/kakbga/desktop-tool#安装或恢复) | [下载 ZIP](https://github.com/kakbga/desktop-tool/releases/download/desktop-3.7.1-zh-CN/GitHubDesktop-3.7.1-zh-CN.zip) |
+| 3.7.2（最新） | [安装或恢复](https://github.com/kakbga/desktop-tool#安装或恢复) | [下载 ZIP](https://github.com/kakbga/desktop-tool/releases/download/desktop-3.7.2-zh-CN/GitHubDesktop-3.7.2-zh-CN.zip) |
+| 3.7.1 | [安装或恢复](https://github.com/kakbga/desktop-tool#安装或恢复) | [下载 ZIP](https://github.com/kakbga/desktop-tool/releases/download/desktop-3.7.1-zh-CN/GitHubDesktop-3.7.1-zh-CN.zip) |
 <!-- localization-history:end -->
 
 ## 本地构建
