@@ -140,6 +140,6 @@ desktop-tool/
 
 ## 反馈与贡献
 
-遇到漏译或安装问题，请在 Issue 中提供 GitHub Desktop 版本、界面位置、截图或完整报错。欢迎通过 Pull Request 补充 [`zh-CN.json`](locales/zh-CN.json)。[提交反馈](https://github.com/kakbga/desktop-tool/issues)
+遇到漏译或安装问题，请在 Issue 中提供 GitHub Desktop 版本、界面位置、截图或完整报错。欢迎通过 Pull Request 补充 [zh-CN.json](locales/zh-CN.json)。[提交反馈](https://github.com/kakbga/desktop-tool/issues)
 
 本仓库由 [kakbga](https://github.com/kakbga) 维护，汉化工具使用 MIT 许可证。GitHub Desktop 及第三方组件保留各自的许可证。[许可证](LICENSE)
