@@ -33,7 +33,7 @@ GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方最新稳定�
 ## 安装或恢复
 
 1. 正常退出 GitHub Desktop。
-2. [下载](https://github.com/kakbga/desktop-tool/releases)并解压对应版本的汉化包，进入 `app-版本号` 文件夹。
+2. [下载](https://github.com/kakbga/desktop-tool/releases) 并解压对应版本的汉化包，进入 `app-版本号` 文件夹。
 3. 双击 `install.cmd` 安装，然后重新启动 GitHub Desktop。
 4. 要恢复英文界面，双击同一文件夹中的 `restore.cmd`。
 
