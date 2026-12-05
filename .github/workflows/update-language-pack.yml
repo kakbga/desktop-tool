@@ -129,7 +129,7 @@ jobs:
           }
           if (-not (Test-Path -LiteralPath $reportPath)) { throw "找不到翻译统计报告：$reportPath" }
           $report = Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
-          $uniqueCount = @($report.applied | ForEach-Object { $_.text } | Sort-Object -Unique).Count
+          $uniqueCount = @($report.applied | ForEach-Object { $_.text } | Sort-Object -Unique -CaseSensitive).Count
           $pendingCount = @($report.pendingCandidates).Count
           $replacementCount = 0
           foreach ($file in $report.files.PSObject.Properties) { $replacementCount += [int]$file.Value.occurrences }
