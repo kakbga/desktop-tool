@@ -1084,7 +1084,8 @@
       "text": "Accounts",
       "translation": "账户",
       "sources": [
-        "app/src/ui/preferences/preferences.tsx"
+        "app/src/ui/preferences/preferences.tsx",
+        "app/src/ui/preferences/accounts.tsx"
       ]
     },
     {
@@ -7001,7 +7002,8 @@
       "text": "Select all",
       "translation": "全选",
       "sources": [
-        "app/src/ui/diff/side-by-side-diff.tsx"
+        "app/src/ui/diff/side-by-side-diff.tsx",
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
       ]
     },
     {
@@ -13793,7 +13795,8 @@
       "text": " (signed out)",
       "translation": "（已退出）",
       "sources": [
-        "app/src/ui/repository-settings/repository-settings.tsx"
+        "app/src/ui/repository-settings/repository-settings.tsx",
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
       ]
     },
     {
@@ -14392,13 +14395,6 @@
       ]
     },
     {
-      "text": "Accounts",
-      "translation": "账户",
-      "sources": [
-        "app/src/ui/preferences/accounts.tsx"
-      ]
-    },
-    {
       "text": "Sign in to GitHub.com or GitHub Enterprise to access your repositories.",
       "translation": "登录 GitHub.com 或 GitHub Enterprise 以访问你的仓库。",
       "sources": [
@@ -14546,13 +14542,6 @@
       ]
     },
     {
-      "text": " (signed out)",
-      "translation": "（已退出）",
-      "sources": [
-        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
-      ]
-    },
-    {
       "text": "There are no repositories on ",
       "translation": "此账户在 ",
       "sources": [
@@ -14597,13 +14586,6 @@
     {
       "text": " selected",
       "translation": " 个已选",
-      "sources": [
-        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
-      ]
-    },
-    {
-      "text": "Select all",
-      "translation": "全选",
       "sources": [
         "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
       ]
