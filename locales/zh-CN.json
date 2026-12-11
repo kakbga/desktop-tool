@@ -14320,6 +14320,349 @@
       "sources": [
         "app/src/ui/app.tsx"
       ]
+    },
+    {
+      "text": "GitHub Desktop manages this repository's commit identity",
+      "translation": "GitHub Desktop 管理此仓库的提交身份。",
+      "sources": [
+        "app/src/ui/repository-settings/git-config.tsx"
+      ]
+    },
+    {
+      "text": "Sign in to this repository's account once to initialize its commit identity.",
+      "translation": "登录此仓库关联的账户一次，即可初始化提交身份。",
+      "sources": [
+        "app/src/ui/repository-settings/git-config.tsx"
+      ]
+    },
+    {
+      "text": "Edit this account's identity in",
+      "translation": "在以下位置编辑此账户的身份信息：",
+      "sources": [
+        "app/src/ui/repository-settings/git-config.tsx"
+      ]
+    },
+    {
+      "text": " > Git. External applications continue using the repository's existing Git configuration.",
+      "translation": " > Git。外部应用仍会使用此仓库现有的 Git 配置。",
+      "sources": [
+        "app/src/ui/repository-settings/git-config.tsx"
+      ]
+    },
+    {
+      "text": "Grouping your changes into one or more commits and writing a message for each.",
+      "translation": "正在将你的更改分组为一个或多个提交，并为每个提交撰写说明。",
+      "sources": [
+        "app/src/ui/changes/copilot-commit-panel.tsx"
+      ]
+    },
+    {
+      "text": "Select the changes you want to commit and Copilot will group them into one or more commits and write a message for each.",
+      "translation": "选择要提交的更改，Copilot 会将其分组为一个或多个提交，并为每个提交撰写说明。",
+      "sources": [
+        "app/src/ui/changes/copilot-commit-panel.tsx"
+      ]
+    },
+    {
+      "text": "Copilot will group the ",
+      "translation": "Copilot 将把所选更改分组为 ",
+      "sources": [
+        "app/src/ui/changes/copilot-commit-panel.tsx"
+      ]
+    },
+    {
+      "text": " into one or more commits and write a message for each.",
+      "translation": "，并为每个提交撰写说明。",
+      "sources": [
+        "app/src/ui/changes/copilot-commit-panel.tsx"
+      ]
+    },
+    {
+      "text": "Copilot is grouping your changes into one or more commits",
+      "translation": "Copilot 正在将你的更改分组为一个或多个提交",
+      "sources": [
+        "app/src/ui/changes/copilot-commit-panel.tsx"
+      ]
+    },
+    {
+      "text": "Copilot groups the selected changes into one or more commits and writes a message for each.",
+      "translation": "Copilot 会将所选更改分组为一个或多个提交，并为每个提交撰写说明。",
+      "sources": [
+        "app/src/ui/changes/commit-message.tsx"
+      ]
+    },
+    {
+      "text": "Accounts",
+      "translation": "账户",
+      "sources": [
+        "app/src/ui/preferences/accounts.tsx"
+      ]
+    },
+    {
+      "text": "Sign in to GitHub.com or GitHub Enterprise to access your repositories.",
+      "translation": "登录 GitHub.com 或 GitHub Enterprise 以访问你的仓库。",
+      "sources": [
+        "app/src/ui/preferences/accounts.tsx"
+      ]
+    },
+    {
+      "text": "Add account",
+      "translation": "添加账户",
+      "sources": [
+        "app/src/ui/preferences/accounts.tsx"
+      ]
+    },
+    {
+      "text": "You are not signed in to any accounts.",
+      "translation": "你尚未登录任何账户。",
+      "sources": [
+        "app/src/ui/preferences/accounts.tsx"
+      ]
+    },
+    {
+      "text": "Actions for @",
+      "translation": "@ 的操作",
+      "sources": [
+        "app/src/ui/preferences/accounts.tsx"
+      ]
+    },
+    {
+      "text": "Manage repositories…",
+      "translation": "管理仓库…",
+      "sources": [
+        "app/src/ui/preferences/accounts.tsx"
+      ]
+    },
+    {
+      "text": "Commit name and email",
+      "translation": "提交者名称和邮箱",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Use Git configuration",
+      "translation": "使用 Git 配置",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Use a separate identity for each account",
+      "translation": "为每个账户使用单独的身份信息",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Commits use your Git name and email, including any repository-specific settings. Changes here update your global Git config, which other apps also use.",
+      "translation": "提交将使用你的 Git 名称和邮箱，包括针对特定仓库的设置。此处的更改会更新全局 Git 配置，其他应用也会使用该配置。",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Commits use the identity configured for the repository's assigned account. Unassigned repositories keep using Git configuration.",
+      "translation": "提交将使用为仓库所分配账户配置的身份信息。未分配账户的仓库仍使用 Git 配置。",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Manage authorship for external applications",
+      "translation": "管理外部应用使用的提交身份",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Use these identities as Git defaults for repositories tracked by GitHub Desktop, including linked worktrees. Repository-specific Git settings still take precedence. When off, only GitHub Desktop uses these identities.",
+      "translation": "将这些身份信息用作 GitHub Desktop 所跟踪仓库（包括关联工作树）的 Git 默认值。针对特定仓库的 Git 设置仍优先使用。关闭后，只有 GitHub Desktop 会使用这些身份信息。",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Sign in to an account to configure its commit identity.",
+      "translation": "登录账户以配置其提交身份。",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Loading Git configuration...",
+      "translation": "正在加载 Git 配置…",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Global Git configuration",
+      "translation": "全局 Git 配置",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Done editing global Git identity",
+      "translation": "已完成全局 Git 身份信息的编辑",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Edit global Git identity",
+      "translation": "编辑全局 Git 身份信息",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Needs a valid name and email",
+      "translation": "需要有效的名称和邮箱",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Done editing",
+      "translation": "已完成编辑",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Unassigned",
+      "translation": "未分配",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": " (this account)",
+      "translation": "（此账户）",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": " (signed out)",
+      "translation": "（已退出）",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "There are no repositories on ",
+      "translation": "此账户在 ",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": " to assign to @",
+      "translation": " 上没有可分配给 @ 的仓库",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "Choose the repositories on ",
+      "translation": "选择要使用 ",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": " that should use @",
+      "translation": " 上的哪些仓库应使用 @",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": " for GitHub API requests and HTTPS authentication. This does not change your Git remotes. If you've configured a separate commit name and email for each account in Git settings, this also determines the name and email used for commits in these repositories.",
+      "translation": "进行 GitHub API 请求和 HTTPS 身份验证。此操作不会更改 Git 远程仓库地址。如果你已在 Git 设置中为每个账户配置单独的提交者名称和邮箱，这也会决定这些仓库提交时使用的名称和邮箱。",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "Filter repositories",
+      "translation": "筛选仓库",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": " selected",
+      "translation": " 个已选",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "Select all",
+      "translation": "全选",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "Select none",
+      "translation": "全不选",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "No repositories match your filter.",
+      "translation": "没有符合筛选条件的仓库。",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "Repositories on ",
+      "translation": "此账户在 ",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "Unselecting a repository assigned to @",
+      "translation": "取消选择已分配给 @ 的仓库",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "Manage repositories for @",
+      "translation": "管理分配给 @ 的仓库",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "Assign selected",
+      "translation": "分配所选仓库",
+      "sources": [
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
+      ]
+    },
+    {
+      "text": "A repository must have a GitHub repository to add an upstream remote",
+      "translation": "仓库必须关联 GitHub 仓库，才能添加上游远程仓库。",
+      "sources": [
+        "app/src/ui/upstream-already-exists/upstream-already-exists.tsx"
+      ]
+    },
+    {
+      "text": "A repository must have a parent repository to add an upstream remote",
+      "translation": "仓库必须有父仓库，才能添加上游远程仓库。",
+      "sources": [
+        "app/src/ui/upstream-already-exists/upstream-already-exists.tsx"
+      ]
     }
   ]
 }
