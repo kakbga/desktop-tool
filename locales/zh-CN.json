@@ -345,7 +345,8 @@
         "app/src/ui/changes/filter-changes-list.tsx",
         "app/src/ui/diff/side-by-side-diff.tsx",
         "app/src/ui/multi-commit-operation/dialog/progress-dialog.tsx",
-        "app/src/ui/changes/copilot-commit-panel.tsx"
+        "app/src/ui/changes/copilot-commit-panel.tsx",
+        "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
       ]
     },
     {
@@ -3516,7 +3517,8 @@
       "sources": [
         "app/src/ui/preferences/copilot-settings-dialog.tsx",
         "app/src/ui/preferences/copilot-custom-providers-dialog.tsx",
-        "app/src/ui/preferences/test-copilot-snapshot-card-dialog.tsx"
+        "app/src/ui/preferences/test-copilot-snapshot-card-dialog.tsx",
+        "app/src/ui/preferences/git.tsx"
       ]
     },
     {
@@ -3630,7 +3632,8 @@
       "translation": "邮箱",
       "sources": [
         "app/src/ui/lib/git-config-user-form.tsx",
-        "app/src/ui/lib/configure-git-user.tsx"
+        "app/src/ui/lib/configure-git-user.tsx",
+        "app/src/ui/preferences/git.tsx"
       ]
     },
     {
@@ -5187,7 +5190,8 @@
         "app/src/ui/publish-repository/publish-repository.tsx",
         "app/src/ui/create-tag/create-tag-dialog.tsx",
         "app/src/ui/worktrees/rename-worktree-dialog.tsx",
-        "app/src/ui/preferences/test-copilot-snapshot-card-dialog.tsx"
+        "app/src/ui/preferences/test-copilot-snapshot-card-dialog.tsx",
+        "app/src/ui/preferences/git.tsx"
       ]
     },
     {
@@ -5816,7 +5820,8 @@
       "translation": "选项",
       "sources": [
         "app/src/ui/changes/no-changes.tsx",
-        "app/src/ui/preferences/preferences.tsx"
+        "app/src/ui/preferences/preferences.tsx",
+        "app/src/ui/changes/commit-message-avatar.tsx"
       ]
     },
     {
@@ -10680,7 +10685,8 @@
         "app/src/ui/clone-repository/cloneable-repository-filter-list.tsx",
         "app/src/ui/multi-commit-operation/dialog/copilot-resolution-helpers.ts",
         "app/src/ui/repository-account/repository-account-dialog.tsx",
-        "app/src/ui/repository-account/confirm-account-sign-out.tsx"
+        "app/src/ui/repository-account/confirm-account-sign-out.tsx",
+        "app/src/ui/preferences/git.tsx"
       ]
     },
     {
@@ -14644,6 +14650,90 @@
       "translation": "仓库必须有父仓库，才能添加上游远程仓库。",
       "sources": [
         "app/src/ui/upstream-already-exists/upstream-already-exists.tsx"
+      ]
+    },
+    {
+      "text": "Edit",
+      "translation": "编辑",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Edit account identity",
+      "translation": "编辑账户身份信息",
+      "sources": [
+        "app/src/ui/changes/commit-message-avatar.tsx"
+      ]
+    },
+    {
+      "text": "The email in your account's managed commit identity (",
+      "translation": "此账户托管的提交身份中使用的邮箱（",
+      "sources": [
+        "app/src/ui/changes/commit-message-avatar.tsx"
+      ]
+    },
+    {
+      "text": "GitHub Desktop uses the saved identity for this repository's assigned account @",
+      "translation": "GitHub Desktop 使用此仓库所分配账户 @ 的已保存身份信息",
+      "sources": [
+        "app/src/ui/changes/commit-message-avatar.tsx"
+      ]
+    },
+    {
+      "text": "This account is signed out. GitHub Desktop continues using the saved identity. Sign in to check whether this email is attributed to this account on GitHub.",
+      "translation": "此账户已退出登录。GitHub Desktop 会继续使用已保存的身份信息。登录后可检查此邮箱是否在 GitHub 上关联到此账户。",
+      "sources": [
+        "app/src/ui/changes/commit-message-avatar.tsx"
+      ]
+    },
+    {
+      "text": "Edit this identity in",
+      "translation": "在以下位置编辑此身份信息：",
+      "sources": [
+        "app/src/ui/changes/commit-message-avatar.tsx"
+      ]
+    },
+    {
+      "text": " > Git",
+      "translation": " > Git",
+      "sources": [
+        "app/src/ui/changes/commit-message-avatar.tsx"
+      ]
+    },
+    {
+      "text": ". Changes also apply to other repositories assigned to this account.",
+      "translation": "。更改也会应用于分配给此账户的其他仓库。",
+      "sources": [
+        "app/src/ui/changes/commit-message-avatar.tsx"
+      ]
+    },
+    {
+      "text": "Signed out",
+      "translation": "已退出登录",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Custom",
+      "translation": "自定义",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "From your profile",
+      "translation": "来自个人资料",
+      "sources": [
+        "app/src/ui/preferences/git.tsx"
+      ]
+    },
+    {
+      "text": "Assisted commits",
+      "translation": "辅助提交",
+      "sources": [
+        "app/src/ui/preferences/copilot-user-settings.tsx"
       ]
     }
   ]
