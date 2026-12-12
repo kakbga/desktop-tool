@@ -14621,14 +14621,14 @@
     },
     {
       "text": "Unselecting a repository assigned to @",
-      "translation": "取消选择已分配给 @ 的仓库",
+      "translation": "取消选择已分配仓库 @",
       "sources": [
         "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
       ]
     },
     {
       "text": "Manage repositories for @",
-      "translation": "管理分配给 @ 的仓库",
+      "translation": "管理分配仓库 @",
       "sources": [
         "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
       ]
