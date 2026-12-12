@@ -308,6 +308,7 @@ async function translate({ dist, reportFile, dictionaryPath, configPath, resultF
 
   const candidates = groups.slice(0, Number.isFinite(limit) ? limit : groups.length)
   const cores = [...new Set(candidates.map(item => splitWhitespace(item.text).core))]
+  const dictionary = loadDictionary(dictionaryPath)
   const result = {
     provider: 'deepl',
     targetLang: config.targetLang,
@@ -320,6 +321,32 @@ async function translate({ dist, reportFile, dictionaryPath, configPath, resultF
     dictionaryChanged: false,
   }
 
+  // 报告同时记录本次翻译和词典中所有 auto 词条，这样即使某次没有候选需要翻译，
+  // 发布的汉化包里也能看到哪些译文来自 DeepL。
+  const writeAutoReport = (translated = [], failed = []) => {
+    const autoEntries = dictionary.entries
+      .filter(entry => entry.auto === true)
+      .map(entry => ({ text: entry.text, translation: entry.translation, sources: [...entry.sources] }))
+    const autoReport = {
+      provider: 'deepl',
+      targetLang: config.targetLang,
+      summary: {
+        candidates: pendingCandidates.length,
+        uiCopy: groups.length,
+        translated: translated.length,
+        added: result.added,
+        sourcesAdded: result.sourcesAdded,
+        skipped: skipped.length + failed.length,
+        autoEntries: autoEntries.length,
+        warnings: result.warnings,
+      },
+      translated,
+      skipped: [...skipped, ...failed],
+      autoEntries,
+    }
+    writeJsonAtomically(path.join(path.dirname(resolvedReport), 'auto-translation-report.json'), autoReport, '\n')
+  }
+
   if (dryRun) {
     console.log(`[预览] 待审核候选 ${pendingCandidates.length} 条，其中界面文案 ${groups.length} 条：`)
     for (const item of candidates) console.log(`  - ${JSON.stringify(item.text)}（${item.sources.join(', ')}）`)
@@ -330,6 +357,7 @@ async function translate({ dist, reportFile, dictionaryPath, configPath, resultF
 
   if (!candidates.length) {
     console.log('没有需要自动翻译的界面文案候选。')
+    writeAutoReport()
     writeResult(resultFile, result)
     return result
   }
@@ -337,6 +365,7 @@ async function translate({ dist, reportFile, dictionaryPath, configPath, resultF
   if (!authKey) {
     result.warnings.push('未配置 DEEPL_AUTH_KEY，跳过自动翻译。')
     annotate('未配置 DEEPL_AUTH_KEY，跳过 DeepL 自动翻译。请在仓库 Settings → Secrets and variables → Actions 中添加该密钥。')
+    writeAutoReport()
     writeResult(resultFile, result)
     return result
   }
@@ -365,9 +394,7 @@ async function translate({ dist, reportFile, dictionaryPath, configPath, resultF
   result.translated = translated.length
 
   let merge = { added: [], sourcesAdded: [] }
-  let dictionary = null
   if (translated.length) {
-    dictionary = loadDictionary(dictionaryPath)
     merge = mergeEntries(dictionary, translated)
     if (merge.added.length || merge.sourcesAdded.length) {
       writeJsonAtomically(dictionaryPath, dictionary, detectLineEnding(dictionaryPath))
@@ -377,22 +404,7 @@ async function translate({ dist, reportFile, dictionaryPath, configPath, resultF
   result.added = merge.added.length
   result.sourcesAdded = merge.sourcesAdded.length
 
-  const reportDirectory = path.dirname(resolvedReport)
-  const autoReport = {
-    provider: 'deepl',
-    targetLang: config.targetLang,
-    summary: {
-      candidates: pendingCandidates.length,
-      uiCopy: groups.length,
-      translated: translated.length,
-      added: result.added,
-      sourcesAdded: result.sourcesAdded,
-      skipped: skipped.length + failed.length,
-    },
-    translated,
-    skipped: [...skipped, ...failed],
-  }
-  writeJsonAtomically(path.join(reportDirectory, 'auto-translation-report.json'), autoReport, '\n')
+  writeAutoReport(translated, failed)
   writeResult(resultFile, result)
 
   console.log(`DeepL 自动翻译完成：新增 ${result.added} 条词条，补充 ${result.sourcesAdded} 条词条来源，跳过 ${result.skipped} 条技术文本。`)

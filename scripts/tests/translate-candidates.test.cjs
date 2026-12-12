@@ -178,11 +178,58 @@ test('DeepL 自动翻译会写入词典并生成报告', async () => {
     const autoReport = JSON.parse(fs.readFileSync(path.join(workspace.appDirectory, 'auto-translation-report.json'), 'utf8'))
     assert.equal(autoReport.provider, 'deepl')
     assert.equal(autoReport.summary.translated, 2)
+    assert.equal(autoReport.summary.autoEntries, 1)
     assert.equal(autoReport.translated.length, 2)
     assert.equal(autoReport.skipped.length, 2)
+    assert.equal(autoReport.autoEntries[0].text, 'Improve this repository')
+    assert.equal(autoReport.autoEntries[0].translation, '改进此仓库')
 
     const savedResult = JSON.parse(fs.readFileSync(workspace.resultPath, 'utf8'))
     assert.equal(savedResult.dictionaryChanged, true)
+  } finally {
+    mock.restore()
+  }
+})
+
+test('没有候选时仍会生成自动翻译报告并列出已有 auto 词条', async () => {
+  const workspace = createWorkspace()
+  fs.writeFileSync(
+    workspace.reportPath,
+    JSON.stringify({
+      version: '1.0.0',
+      pendingCandidates: [
+        { file: 'renderer.js', text: 'Ctrl', source: 'app/src/ui/d.tsx', line: 4, kind: 'technical', category: 'keyboard-shortcut', label: '快捷键' },
+      ],
+    })
+  )
+  fs.writeFileSync(
+    workspace.dictionaryPath,
+    JSON.stringify({
+      locale: 'zh-CN',
+      entries: [
+        { text: 'Open', translation: '打开', sources: ['app/src/ui/a.tsx'] },
+        { text: 'Auto entry', translation: '自动词条', sources: ['app/src/ui/z.tsx'], auto: true },
+      ],
+    })
+  )
+  const mock = withMockDeepL(text => text)
+  try {
+    const result = await translate({
+      dist: workspace.dist,
+      dictionaryPath: workspace.dictionaryPath,
+      configPath: workspace.configPath,
+      resultFile: workspace.resultPath,
+      authKey: 'test-key:fx',
+    })
+    assert.equal(result.candidates, 0)
+    assert.equal(result.translated, 0)
+    assert.equal(mock.calls.length, 0)
+    const autoReport = JSON.parse(fs.readFileSync(path.join(workspace.appDirectory, 'auto-translation-report.json'), 'utf8'))
+    assert.equal(autoReport.summary.translated, 0)
+    assert.equal(autoReport.summary.skipped, 1)
+    assert.deepEqual(autoReport.translated, [])
+    assert.equal(autoReport.autoEntries.length, 1)
+    assert.equal(autoReport.autoEntries[0].text, 'Auto entry')
   } finally {
     mock.restore()
   }
@@ -206,6 +253,8 @@ test('缺少 DEEPL_AUTH_KEY 时跳过翻译且不调用网络', async () => {
     assert.match(result.warnings[0], /DEEPL_AUTH_KEY/)
     const dictionary = JSON.parse(fs.readFileSync(workspace.dictionaryPath, 'utf8'))
     assert.equal(dictionary.entries.length, 1)
+    const autoReport = JSON.parse(fs.readFileSync(path.join(workspace.appDirectory, 'auto-translation-report.json'), 'utf8'))
+    assert.match(autoReport.summary.warnings[0], /DEEPL_AUTH_KEY/)
   } finally {
     mock.restore()
   }

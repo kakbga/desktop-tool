@@ -165,7 +165,7 @@ desktop-tool/
 
 普通词条不需要 `sourceTranslations`。修改词典后重新运行生成命令。自动翻译生成的新词条会带有 `"auto": true` 标记，人工补充的普通词条不需要该字段。
 
-`translation-report.json` 记录了本次命中的词条、替换次数和待审核候选，便于复核生成结果。启用自动翻译时，包内还会生成 `auto-translation-report.json`，列出本次翻译和跳过的条目及其分类原因。
+`translation-report.json` 记录了本次命中的词条、替换次数和待审核候选，便于复核生成结果。启用自动翻译时，包内还会生成 `auto-translation-report.json`：其中 `translated` 是本次翻译的条目，`skipped` 是本次跳过的技术文本及分类原因，`autoEntries` 是词典中所有自动翻译词条的累计清单（即使某次运行没有新候选需要翻译也会生成）。
 
 当前生成器处理 `main.js` 和 `renderer.js`。独立的崩溃页面脚本 `crash.js` 不在处理范围内，因此崩溃页面仍可能显示英文。
 
