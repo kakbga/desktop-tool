@@ -29,13 +29,13 @@ const DEFAULT_REPLACEMENTS = {
 }
 
 function applyReplacements(text, replacements) {
-  let result = text
-  const entries = Object.entries(replacements || {}).sort((a, b) => b[0].length - a[0].length)
-  for (const [from, to] of entries) {
-    if (!from) continue
-    result = result.split(from).join(to)
-  }
-  return result
+  const entries = Object.entries(replacements || {}).filter(([from]) => from.length > 0)
+  if (!entries.length) return text
+  // 一次扫描完成替换：长词优先，替换结果不会被后面的规则再次改写。
+  entries.sort((a, b) => b[0].length - a[0].length)
+  const pattern = new RegExp(entries.map(([from]) => from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g')
+  const table = new Map(entries)
+  return text.replace(pattern, match => table.get(match))
 }
 
 function compareVersions(left, right) {

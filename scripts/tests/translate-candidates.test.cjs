@@ -40,6 +40,10 @@ test('自动翻译会统一本仓库的用词', () => {
   // 更长的词先替换，避免“电子邮件地址”被“电子邮件”拆开后变成“邮箱地址”。
   assert.equal(applyReplacements('电子邮件地址', { '电子邮件': '邮箱', '电子邮件地址': '邮箱' }), '邮箱')
   assert.equal(applyReplacements('提交标识', { '提交标识': '提交身份' }), '提交身份')
+  // 替换只扫描一次，替换结果不会被其他规则二次改写。
+  assert.equal(applyReplacements('A', { 'A': 'B', 'B': 'C' }), 'B')
+  // 配置里的正则特殊字符按普通文本处理。
+  assert.equal(applyReplacements('a.b', { 'a.b': 'x' }), 'x')
 })
 
 test('无中文、空译文和未变化的译文都会被拒绝', () => {
