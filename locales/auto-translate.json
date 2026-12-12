@@ -2,5 +2,12 @@
   "targetLang": "ZH",
   "sourceLang": "EN",
   "skipTexts": [],
-  "skipPatterns": []
+  "skipPatterns": [],
+  "replacements": {
+    "您": "你",
+    "电子邮件地址": "邮箱",
+    "电子邮件": "邮箱",
+    "提交标识": "提交身份",
+    "作者姓名": "作者名称"
+  }
 }

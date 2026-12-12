@@ -14740,7 +14740,7 @@
     },
     {
       "text": "The account used for GitHub API requests and HTTPS authentication.",
-      "translation": "用于 GitHub API 请求和 HTTPS 身份验证的账户。",
+      "translation": "此账户用于 GitHub API 请求和 HTTPS 身份验证。",
       "sources": [
         "app/src/ui/repository-settings/repository-settings.tsx"
       ],
@@ -14748,7 +14748,7 @@
     },
     {
       "text": " This also selects the commit identity used by GitHub Desktop.",
-      "translation": " 这还会选择 GitHub Desktop 所使用的提交标识。",
+      "translation": " 这也会选择 GitHub Desktop 使用的提交身份。",
       "sources": [
         "app/src/ui/repository-settings/repository-settings.tsx"
       ],
@@ -14756,7 +14756,7 @@
     },
     {
       "text": " This does not change your Git author name or email.",
-      "translation": " 这不会更改您的 Git 作者姓名或电子邮件地址。",
+      "translation": " 这不会更改你的 Git 作者名称或邮箱。",
       "sources": [
         "app/src/ui/repository-settings/repository-settings.tsx"
       ],
@@ -14764,7 +14764,7 @@
     },
     {
       "text": "Name: ",
-      "translation": "姓名： ",
+      "translation": "名称： ",
       "sources": [
         "app/src/ui/worktrees/worktree-list-item.tsx"
       ],

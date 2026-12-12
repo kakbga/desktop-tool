@@ -11,6 +11,7 @@ const {
   finalizeTranslation,
   mergeEntries,
   splitWhitespace,
+  applyReplacements,
 } = require('../translate-candidates.cjs')
 
 test('拆分并还原首尾空白', () => {
@@ -27,6 +28,18 @@ test('译文保留原有的首尾空白', () => {
 test('译文改动产品名时拒绝写入', () => {
   const outcome = finalizeTranslation('Open GitHub Desktop.', '打开 GitHub 桌面版。')
   assert.ok(outcome.reason.startsWith('product-name-changed'), outcome.reason)
+  const viaReplacement = finalizeTranslation('Open GitHub Desktop.', '打开 GitHub Desktop。', { 'GitHub Desktop': 'GitHub 桌面版' })
+  assert.ok(viaReplacement.reason.startsWith('product-name-changed'), viaReplacement.reason)
+})
+
+test('自动翻译会统一本仓库的用词', () => {
+  const replacements = { '您': '你', '电子邮件地址': '邮箱', '电子邮件': '邮箱' }
+  assert.deepEqual(finalizeTranslation(' This does not change your email.', ' 这不会更改您的电子邮件地址。', replacements), {
+    translation: ' 这不会更改你的邮箱。',
+  })
+  // 更长的词先替换，避免“电子邮件地址”被“电子邮件”拆开后变成“邮箱地址”。
+  assert.equal(applyReplacements('电子邮件地址', { '电子邮件': '邮箱', '电子邮件地址': '邮箱' }), '邮箱')
+  assert.equal(applyReplacements('提交标识', { '提交标识': '提交身份' }), '提交身份')
 })
 
 test('无中文、空译文和未变化的译文都会被拒绝', () => {

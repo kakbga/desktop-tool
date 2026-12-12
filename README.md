@@ -46,7 +46,7 @@ GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方最新稳定�
 - 产品名，例如 `GitHub Desktop`、`GitHub Copilot`、`Git LFS`、`Git`；
 - 含变量占位符的字符串。
 
-生成器会结合语法树上下文判断用途：`console` 和计时器参数算日志，`Error` 和异常上报参数算报错，只有会真正渲染到界面的字符串才可能进入自动翻译。判定规则在 [`scripts/candidate-policy.cjs`](scripts/candidate-policy.cjs)，并由 [`scripts/tests`](scripts/tests) 中的测试保护。若个别条目被误判，可在 [`locales/auto-translate.json`](locales/auto-translate.json) 的 `skipTexts`（整条排除）或 `skipPatterns`（正则排除）中补充。
+生成器会结合语法树上下文判断用途：`console` 和计时器参数算日志，`Error` 和异常上报参数算报错，只有会真正渲染到界面的字符串才可能进入自动翻译。判定规则在 [`scripts/candidate-policy.cjs`](scripts/candidate-policy.cjs)，并由 [`scripts/tests`](scripts/tests) 中的测试保护。若个别条目被误判，可在 [`locales/auto-translate.json`](locales/auto-translate.json) 的 `skipTexts`（整条排除）或 `skipPatterns`（正则排除）中补充；DeepL 的用词也会按同一文件的 `replacements` 统一成本仓库的写法（例如「您」→「你」、「提交标识」→「提交身份」），较长词条优先替换。
 
 自动翻译新增的词条带有 `"auto": true` 标记，方便人工复核。译文不含中文、与原文相同或改动了产品名时，该候选会被拒绝并继续留在待审核清单。
 

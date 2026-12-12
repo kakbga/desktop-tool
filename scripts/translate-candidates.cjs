@@ -17,6 +17,27 @@ const BATCH_CHARACTERS = 30000
 const MAX_RETRIES = 3
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/
 
+// DeepL 的用词不一定和现有词典一致，这里统一成本仓库的写法：
+// 现有词典几乎都用“你”“邮箱”“提交身份”，个别译法用“作者名称”。
+// 配置文件的 replacements 会覆盖同名项；更长的词先替换，避免被短词拆开。
+const DEFAULT_REPLACEMENTS = {
+  '您': '你',
+  '电子邮件地址': '邮箱',
+  '电子邮件': '邮箱',
+  '提交标识': '提交身份',
+  '作者姓名': '作者名称',
+}
+
+function applyReplacements(text, replacements) {
+  let result = text
+  const entries = Object.entries(replacements || {}).sort((a, b) => b[0].length - a[0].length)
+  for (const [from, to] of entries) {
+    if (!from) continue
+    result = result.split(from).join(to)
+  }
+  return result
+}
+
 function compareVersions(left, right) {
   const a = left.split('.').map(Number)
   const b = right.split('.').map(Number)
@@ -57,13 +78,20 @@ function loadDictionary(file) {
 }
 
 function loadConfig(file) {
-  const config = { targetLang: 'ZH', sourceLang: 'EN', skipTexts: [], skipPatterns: [] }
+  const config = { targetLang: 'ZH', sourceLang: 'EN', skipTexts: [], skipPatterns: [], replacements: { ...DEFAULT_REPLACEMENTS } }
   if (!fs.existsSync(file)) return config
   const data = readJson(file, '自动翻译配置')
   if (data.targetLang !== undefined) config.targetLang = String(data.targetLang).toUpperCase()
   if (data.sourceLang !== undefined) config.sourceLang = String(data.sourceLang).toUpperCase()
   if (Array.isArray(data.skipTexts)) config.skipTexts = data.skipTexts.filter(item => typeof item === 'string')
   if (Array.isArray(data.skipPatterns)) config.skipPatterns = data.skipPatterns.filter(item => typeof item === 'string')
+  if (data.replacements !== undefined) {
+    if (typeof data.replacements !== 'object' || data.replacements === null || Array.isArray(data.replacements)) throw new Error('自动翻译配置中的 replacements 必须是“原文: 译文”的对象。')
+    for (const [from, to] of Object.entries(data.replacements)) {
+      if (!from || typeof to !== 'string') throw new Error(`自动翻译配置中的用词替换无效：${from}`)
+      config.replacements[from] = to
+    }
+  }
   return config
 }
 
@@ -201,10 +229,10 @@ async function translateTexts(texts, options) {
 /**
  * 校验并还原译文。返回 { translation } 或 { reason }。
  */
-function finalizeTranslation(text, translatedCore) {
+function finalizeTranslation(text, translatedCore, replacements = DEFAULT_REPLACEMENTS) {
   const { leading, core, trailing } = splitWhitespace(text)
   if (typeof translatedCore !== 'string' || !translatedCore.trim()) return { reason: 'empty-translation' }
-  const translation = leading + translatedCore.trim() + trailing
+  const translation = leading + applyReplacements(translatedCore.trim(), replacements) + trailing
   if (translation.trim() === core.trim()) return { reason: 'unchanged' }
   if (!CJK.test(translation)) return { reason: 'no-chinese' }
   const missing = findProtectedTerms(core).filter(term => !translation.toLowerCase().includes(term.toLowerCase()))
@@ -327,7 +355,7 @@ async function translate({ dist, reportFile, dictionaryPath, configPath, resultF
   const failed = []
   for (const item of candidates) {
     const { core } = splitWhitespace(item.text)
-    const outcome = finalizeTranslation(item.text, translations.get(core))
+    const outcome = finalizeTranslation(item.text, translations.get(core), config.replacements)
     if (outcome.translation === undefined) {
       failed.push({ text: item.text, sources: item.sources, category: 'ui-copy', label: CATEGORY_LABELS['ui-copy'], reason: outcome.reason })
       continue
@@ -427,6 +455,8 @@ module.exports = {
   finalizeTranslation,
   mergeEntries,
   splitWhitespace,
+  applyReplacements,
+  DEFAULT_REPLACEMENTS,
   findTranslationReport,
   loadConfig,
   compileSkipPatterns,
