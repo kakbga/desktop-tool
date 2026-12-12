@@ -2,7 +2,7 @@
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { classifyCandidate, findProtectedTerms } = require('../candidate-policy.cjs')
+const { classifyCandidate, isReviewCandidate, findProtectedTerms } = require('../candidate-policy.cjs')
 
 function category(text, options) {
   return classifyCandidate(text, options).category
@@ -122,6 +122,15 @@ test('已含中文的文本不会重复翻译', () => {
 test('含变量的半句不会被当作完整文案', () => {
   assert.equal(category(' unable to write ${file} at '), 'code-snippet')
   assert.equal(category('Copy of %s'), 'placeholder')
+})
+
+test('待审核清单沿用宽松筛选，技术文本也会列出来', () => {
+  assert.equal(isReviewCandidate('Unable to resolve repository creation destination', { source: 'app/src/ui/a.tsx' }), true)
+  assert.equal(isReviewCandidate('.gitignore', { source: 'app/src/ui/a.tsx', displayFragment: true }), true)
+  assert.equal(isReviewCandidate('Ctrl', { source: 'app/src/ui/a.tsx', displayFragment: true }), true)
+  assert.equal(isReviewCandidate(' (', { source: 'app/src/ui/a.tsx', displayFragment: true }), false)
+  assert.equal(isReviewCandidate('Clone this repository.', { source: 'app/src/lib/a.ts' }), false)
+  assert.equal(isReviewCandidate('M10.68 11.74a6 6 0 0 1-7.922-8.982', { source: 'app/src/ui/a.tsx' }), false)
 })
 
 test('产品名在译文中必须保留', () => {

@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
 const { candidates, parse, visit, acornVersion } = require('./javascript.cjs')
-const { classifyCandidate } = require('./candidate-policy.cjs')
+const { classifyCandidate, isReviewCandidate } = require('./candidate-policy.cjs')
 
 const projectRoot = path.resolve(__dirname, '..')
 const hash = data => crypto.createHash('sha256').update(data).digest('hex')
@@ -53,13 +53,13 @@ function taggedTemplate(ancestors) {
 function patch(source, mapFile, dictionary) {
   const { ast, list } = candidates(source, mapFile)
   const edits = [], pending = new Map(), applied = new Map()
-  for (const { node, value, origin, ancestors, context } of list) {
+  for (const { node, value, origin, ancestors, displayFragment, context } of list) {
     const entry = dictionary.get(value)
     if (!entry || !entry.sources.includes(origin.source)) {
-      const decision = classifyCandidate(value, { context, source: origin.source })
-      if (decision.kind === 'ui-copy') {
-        const key = `${origin.source}\0${value}`
-        if (!pending.has(key)) pending.set(key, { text: value, source: origin.source, line: origin.line, kind: decision.kind, category: decision.category, label: decision.label })
+      const key = `${origin.source}\0${value}`
+      if (!pending.has(key) && isReviewCandidate(value, { source: origin.source, displayFragment })) {
+        const decision = classifyCandidate(value, { context, source: origin.source })
+        pending.set(key, { text: value, source: origin.source, line: origin.line, kind: decision.kind, category: decision.category, label: decision.label })
       }
       continue
     }

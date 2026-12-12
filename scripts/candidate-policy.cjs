@@ -229,6 +229,18 @@ function uiCopy() {
 }
 
 /**
+ * 判定一条字符串是否值得放进待审核清单。清单要覆盖“还没翻译、可能值得人工看一眼”
+ * 的字符串，所以这里沿用较宽松的历史规则；是否会自动翻译仍由 classifyCandidate 决定。
+ */
+function isReviewCandidate(value, options = {}) {
+  if (typeof value !== 'string') return false
+  if (!inCandidateScope(options.source)) return false
+  if (options.displayFragment && value.length <= 1200 && /[A-Za-z]/.test(value) && !/https?:|[{};]/.test(value)) return true
+  if (value.length < 4 || value.length > 1200 || /https?:|[{};]|^\[|^--|^[a-z]+-\w+|^(?:Failed|Unknown|Unexpected|Unsupported|Error loading|Tried to|Expecting|Invalid .*type)/.test(value)) return false
+  return /[a-z][a-z] (?:[A-Za-z]|$)|^[A-Z][a-z]+(?: [A-Z][a-z]+)*[.!?…]?$/.test(value)
+}
+
+/**
  * 找出原文中的产品名，供译后校验使用：译文必须保留这些名字。
  */
 function findProtectedTerms(text) {
@@ -240,6 +252,7 @@ function findProtectedTerms(text) {
 
 module.exports = {
   classifyCandidate,
+  isReviewCandidate,
   findProtectedTerms,
   inCandidateScope,
   CATEGORY_LABELS,
