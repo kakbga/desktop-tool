@@ -5821,7 +5821,8 @@
       "sources": [
         "app/src/ui/changes/no-changes.tsx",
         "app/src/ui/preferences/preferences.tsx",
-        "app/src/ui/changes/commit-message-avatar.tsx"
+        "app/src/ui/changes/commit-message-avatar.tsx",
+        "app/src/ui/repository-settings/git-config.tsx"
       ]
     },
     {
@@ -9224,7 +9225,8 @@
       "text": "Path: ",
       "translation": "路径：",
       "sources": [
-        "app/src/ui/repositories-list/repositories-list.tsx"
+        "app/src/ui/repositories-list/repositories-list.tsx",
+        "app/src/ui/worktrees/worktree-list-item.tsx"
       ]
     },
     {
@@ -14735,6 +14737,38 @@
       "sources": [
         "app/src/ui/preferences/copilot-user-settings.tsx"
       ]
+    },
+    {
+      "text": "The account used for GitHub API requests and HTTPS authentication.",
+      "translation": "用于 GitHub API 请求和 HTTPS 身份验证的账户。",
+      "sources": [
+        "app/src/ui/repository-settings/repository-settings.tsx"
+      ],
+      "auto": true
+    },
+    {
+      "text": " This also selects the commit identity used by GitHub Desktop.",
+      "translation": " 这还会选择 GitHub Desktop 所使用的提交标识。",
+      "sources": [
+        "app/src/ui/repository-settings/repository-settings.tsx"
+      ],
+      "auto": true
+    },
+    {
+      "text": " This does not change your Git author name or email.",
+      "translation": " 这不会更改您的 Git 作者姓名或电子邮件地址。",
+      "sources": [
+        "app/src/ui/repository-settings/repository-settings.tsx"
+      ],
+      "auto": true
+    },
+    {
+      "text": "Name: ",
+      "translation": "姓名： ",
+      "sources": [
+        "app/src/ui/worktrees/worktree-list-item.tsx"
+      ],
+      "auto": true
     }
   ]
 }
