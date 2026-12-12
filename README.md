@@ -32,7 +32,7 @@ GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方最新稳定�
 
 ## 自动翻译（DeepL）
 
-每次生成候选清单后，工作流会把其中“看起来像界面文案”的条目交给 [DeepL](https://www.deepl.com/) 翻译，写入 [`locales/zh-CN.json`](locales/zh-CN.json) 后重新生成汉化包，并把词典改动提交回仓库。通过校验的候选会从待审核清单中消失。
+每次生成候选清单后，工作流会把其中“界面文案”的条目交给 [DeepL](https://www.deepl.com/) 翻译，写入 [`locales/zh-CN.json`](locales/zh-CN.json) 后重新生成汉化包，并把词典改动提交回仓库。通过校验的候选会从待审核清单中消失。
 
 使用前需要在仓库的 **Settings → Secrets and variables → Actions** 中新建名为 `DEEPL_AUTH_KEY` 的 Secret，值为 DeepL API Key（以 `:fx` 结尾的是免费版，会自动改用免费版接口）。没有配置该 Secret 时，工作流会跳过自动翻译并照常生成汉化包，不会失败。
 
