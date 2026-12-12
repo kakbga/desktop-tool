@@ -79,10 +79,22 @@ test('产品名和内部标识不会被当作界面文案', () => {
 })
 
 test('半句话和孤立的单词留给人工审核', () => {
-  for (const text of ['create branch', 'create tag', 'stash and checkout', "' as it is outside the bounds", ') returned from ', ' account on', ' database']) {
+  for (const text of ['create branch', 'create tag', 'stash and checkout', "' as it is outside the bounds", ') returned from ', ' account on', ' database', 'Name: ', 'Path: ']) {
     assert.equal(classifyCandidate(text).kind, 'technical', text)
   }
   assert.equal(category('Database'), 'single-word')
+})
+
+test('图标路径等数据不会被当作界面文案', () => {
+  assert.equal(classifyCandidate('M10.68 11.74a6 6 0 0 1-7.922-8.982ZM11.5 7Z').kind, 'technical')
+  assert.equal(category('M 0,5 10,5 10,6 0,6 Z'), 'no-letters')
+})
+
+test('汉化范围外的源码不会进入候选', () => {
+  const text = 'Clone this repository to your computer.'
+  assert.equal(category(text, { source: 'app/src/lib/foo.ts' }), 'out-of-scope')
+  assert.equal(category(text, { source: 'app/src/ui/stores/foo.ts' }), 'out-of-scope')
+  assert.equal(category(text, { source: 'app/src/ui/foo.tsx' }), 'ui-copy')
 })
 
 test('普通的界面文案可以自动翻译', () => {
@@ -91,8 +103,6 @@ test('普通的界面文案可以自动翻译', () => {
     ' This also selects the commit identity used by GitHub Desktop.',
     'This does not change your Git author name or email.',
     'Clone this repository to your computer.',
-    'Name: ',
-    'Path: ',
   ]) {
     assert.equal(classifyCandidate(text).kind, 'ui-copy', JSON.stringify(text))
   }

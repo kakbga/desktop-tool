@@ -17,25 +17,16 @@ const BATCH_CHARACTERS = 30000
 const MAX_RETRIES = 3
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/
 
-// DeepL 的用词不一定和现有词典一致，这里统一成本仓库的写法：
-// 现有词典几乎都用“你”“邮箱”“提交身份”，个别译法用“作者名称”。
-// 配置文件的 replacements 会覆盖同名项；更长的词先替换，避免被短词拆开。
-const DEFAULT_REPLACEMENTS = {
-  '您': '你',
-  '电子邮件地址': '邮箱',
-  '电子邮件': '邮箱',
-  '提交标识': '提交身份',
-  '作者姓名': '作者名称',
-}
-
+// DeepL 的用词不一定和现有词典一致，locales/auto-translate.json 的 replacements
+// 用来把译文统一成本仓库的写法。较长的词先替换，避免“电子邮件地址”被短词拆开。
 function applyReplacements(text, replacements) {
-  const entries = Object.entries(replacements || {}).filter(([from]) => from.length > 0)
-  if (!entries.length) return text
-  // 一次扫描完成替换：长词优先，替换结果不会被后面的规则再次改写。
-  entries.sort((a, b) => b[0].length - a[0].length)
-  const pattern = new RegExp(entries.map(([from]) => from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g')
-  const table = new Map(entries)
-  return text.replace(pattern, match => table.get(match))
+  let result = text
+  const entries = Object.entries(replacements || {}).sort((a, b) => b[0].length - a[0].length)
+  for (const [from, to] of entries) {
+    if (!from) continue
+    result = result.split(from).join(to)
+  }
+  return result
 }
 
 function compareVersions(left, right) {
@@ -78,7 +69,7 @@ function loadDictionary(file) {
 }
 
 function loadConfig(file) {
-  const config = { targetLang: 'ZH', sourceLang: 'EN', skipTexts: [], skipPatterns: [], replacements: { ...DEFAULT_REPLACEMENTS } }
+  const config = { targetLang: 'ZH', sourceLang: 'EN', skipTexts: [], skipPatterns: [], replacements: {} }
   if (!fs.existsSync(file)) return config
   const data = readJson(file, '自动翻译配置')
   if (data.targetLang !== undefined) config.targetLang = String(data.targetLang).toUpperCase()
@@ -122,7 +113,7 @@ function collectCandidates(pendingCandidates, options = {}) {
       // 生成器已经结合语法树上下文判定过，直接沿用，避免重复推断时丢失上下文。
       decision = { kind: candidate.kind, category: candidate.category || candidate.kind, label: candidate.label || CATEGORY_LABELS[candidate.category] || candidate.category }
     } else {
-      decision = classifyCandidate(candidate.text)
+      decision = classifyCandidate(candidate.text, { source: candidate.source })
     }
     if (decision.kind !== 'ui-copy') {
       skipped.push({ text: candidate.text, source: candidate.source, category: decision.category, label: decision.label })
@@ -229,7 +220,7 @@ async function translateTexts(texts, options) {
 /**
  * 校验并还原译文。返回 { translation } 或 { reason }。
  */
-function finalizeTranslation(text, translatedCore, replacements = DEFAULT_REPLACEMENTS) {
+function finalizeTranslation(text, translatedCore, replacements = {}) {
   const { leading, core, trailing } = splitWhitespace(text)
   if (typeof translatedCore !== 'string' || !translatedCore.trim()) return { reason: 'empty-translation' }
   const translation = leading + applyReplacements(translatedCore.trim(), replacements) + trailing
@@ -468,7 +459,6 @@ module.exports = {
   mergeEntries,
   splitWhitespace,
   applyReplacements,
-  DEFAULT_REPLACEMENTS,
   findTranslationReport,
   loadConfig,
   compileSkipPatterns,
