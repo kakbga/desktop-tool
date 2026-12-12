@@ -56,6 +56,9 @@ jobs:
             Write-Host "发现尚未发布的 GitHub Desktop $version，将开始生成。"
           }
       - uses: actions/checkout@v7
+        with:
+          # 提交步骤需要 rebase 到远端最新提交，浅克隆会缺少共同祖先。
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         if: steps.version-check.outputs.skip != 'true'
         with:
@@ -85,6 +88,8 @@ jobs:
           REF_NAME: ${{ github.ref_name }}
           UPSTREAM_VERSION: ${{ steps.upstream.outputs.version }}
         run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add locales/zh-CN.json
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) {
@@ -92,12 +97,29 @@ jobs:
             Write-Host '词典没有变化，无需提交。'
             return
           }
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # 运行期间可能有别的提交，内容已被其他运行更新时跳过。
+          git fetch --quiet origin $env:REF_NAME
+          git diff --quiet "origin/$env:REF_NAME" -- locales/zh-CN.json
+          if ($LASTEXITCODE -eq 0) {
+            $LASTEXITCODE = 0
+            Write-Host '词典已由其他运行更新，无需提交。'
+            return
+          }
           git commit -m "自动翻译 GitHub Desktop $env:UPSTREAM_VERSION 界面文案"
           if ($LASTEXITCODE -ne 0) { throw '提交自动翻译词典失败。' }
-          git push origin "HEAD:$env:REF_NAME"
-          if ($LASTEXITCODE -ne 0) { throw '推送自动翻译词典失败。' }
+          $pushed = $false
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            git fetch --quiet origin $env:REF_NAME
+            git rebase "origin/$env:REF_NAME"
+            if ($LASTEXITCODE -ne 0) {
+              git rebase --abort 2>$null
+              throw '与远端分支冲突，已停止提交。'
+            }
+            git push origin "HEAD:$env:REF_NAME"
+            if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
+            Start-Sleep -Seconds 3
+          }
+          if (-not $pushed) { throw '推送自动翻译词典失败。' }
       - name: Upload language pack and translation report
         if: steps.version-check.outputs.skip != 'true'
         uses: actions/upload-artifact@v6
@@ -233,12 +255,31 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add README.md
           git diff --cached --quiet
-          if ($LASTEXITCODE -ne 0) {
-            git commit -m "更新 GitHub Desktop $env:UPSTREAM_VERSION 汉化统计"
-            if ($LASTEXITCODE -ne 0) { throw '提交 README 汉化统计失败。' }
-            git push origin "HEAD:$env:REF_NAME"
-            if ($LASTEXITCODE -ne 0) { throw '推送 README 汉化统计失败。' }
-          } else {
+          if ($LASTEXITCODE -eq 0) {
             $LASTEXITCODE = 0
             Write-Host 'README 汉化统计没有变化，无需提交。'
+            return
           }
+          # 运行期间可能有别的提交（例如上一次运行刚更新了 README），内容已更新时跳过。
+          git fetch --quiet origin $env:REF_NAME
+          git diff --quiet "origin/$env:REF_NAME" -- README.md
+          if ($LASTEXITCODE -eq 0) {
+            $LASTEXITCODE = 0
+            Write-Host 'README 统计已由其他运行更新，无需提交。'
+            return
+          }
+          git commit -m "更新 GitHub Desktop $env:UPSTREAM_VERSION 汉化统计"
+          if ($LASTEXITCODE -ne 0) { throw '提交 README 汉化统计失败。' }
+          $pushed = $false
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            git fetch --quiet origin $env:REF_NAME
+            git rebase "origin/$env:REF_NAME"
+            if ($LASTEXITCODE -ne 0) {
+              git rebase --abort 2>$null
+              throw '与远端分支冲突，已停止提交。'
+            }
+            git push origin "HEAD:$env:REF_NAME"
+            if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
+            Start-Sleep -Seconds 3
+          }
+          if (-not $pushed) { throw '推送 README 汉化统计失败。' }
