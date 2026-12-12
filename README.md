@@ -20,7 +20,7 @@
 | 当前状态 | 汉化稳定版 |
 <!-- localization-stats:end -->
 
-> 以上数据随版本更新实际匹配与替换数量，不代表已经实现或验证了 100% 汉化覆盖。待审核候选包含所有还没翻译、值得人工复核的字符串；其中日志、报错记录、代码片段、文件名、快捷键、产品名和不完整的半句会被标为 `technical`，不会自动翻译，也不会写入词典。只有标为 `ui-copy` 的界面文案才会送自动翻译。
+> 以上数据随版本更新实际匹配与替换数量，不代表已经实现或验证了 100% 汉化覆盖。待审核候选只保留日志、报错记录、代码片段、文件名、快捷键、产品名和不完整的半句，例如 Unable to resolve repository creation destination、ResizeObserver loop completed...、Executing 、 as it is outside the bounds，以及 GitHub Desktop、Copilot、Git 等产品名和技术名词。这些内容不会自动翻译，也不会自动写入词典；确认某条其实是界面文案后，请按[审核和补充翻译](#审核和补充翻译)的说明手动补充。
 
 统计数据由 GitHub Actions 从对应版本的翻译报告同步，其中自动翻译词条数从当前词典的 `auto` 标记统计；版本未更新时读取当前 Release 中的报告。
 
@@ -44,10 +44,7 @@ GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方最新稳定�
 - 文件名、路径、URL、邮箱、分支名等内部标识；
 - 快捷键，例如 `Ctrl`、`Shift`、`⌘`；
 - 产品名，例如 `GitHub Desktop`、`GitHub Copilot`、`Git LFS`、`Git`；
-- 含变量占位符的字符串；
-- SVG 路径、图标坐标等生成数据。
-
-候选只来自 `app/src/ui` 和菜单相关源码，并且至少包含一个英文单词，因此图标库和动画数据不会被误判成文案。
+- 含变量占位符的字符串。
 
 生成器会结合语法树上下文判断用途：`console` 和计时器参数算日志，`Error` 和异常上报参数算报错，只有会真正渲染到界面的字符串才可能进入自动翻译。判定规则在 [`scripts/candidate-policy.cjs`](scripts/candidate-policy.cjs)，并由 [`scripts/tests`](scripts/tests) 中的测试保护。若个别条目被误判，可在 [`locales/auto-translate.json`](locales/auto-translate.json) 的 `skipTexts`（整条排除）或 `skipPatterns`（正则排除）中补充；DeepL 的用词也会按同一文件的 `replacements` 统一成本仓库的写法（例如「您」→「你」、「提交标识」→「提交身份」），较长词条优先替换。
 
@@ -143,7 +140,7 @@ desktop-tool/
 
 ## 审核和补充翻译
 
-生成包中的 `pending-ui-strings.json` 是待审核候选清单，包含所有还没翻译、值得人工复核的字符串。每项带有 `kind` 和 `category` 字段：`ui-copy` 是会被自动翻译的界面文案；`technical` 是日志、报错记录、代码片段、文件名、快捷键、产品名或半句话，不会翻译，也不会写入词典。确认某条 technical 其实是界面文案后，在 [`locales/zh-CN.json`](locales/zh-CN.json) 的 `entries` 数组中添加词条：
+生成包中的 `pending-ui-strings.json` 是待审核候选清单。每项都带有 `kind` 和 `category` 字段：`ui-copy` 表示会自动翻译的界面文案，`technical` 表示被判为日志、报错记录、代码片段、文件名、快捷键、产品名或半句话的技术文本，既不会翻译，也不会自动写入词典。确认某条技术文本其实是用户界面文案后，在 [`locales/zh-CN.json`](locales/zh-CN.json) 的 `entries` 数组中添加词条：
 
 ```json
 {
@@ -168,7 +165,7 @@ desktop-tool/
 
 普通词条不需要 `sourceTranslations`。修改词典后重新运行生成命令。自动翻译生成的新词条会带有 `"auto": true` 标记，人工补充的普通词条不需要该字段。
 
-`translation-report.json` 记录了本次命中的词条、替换次数和待审核候选，便于复核生成结果。启用自动翻译时，包内还会生成 `auto-translation-report.json`：其中 `translated` 是本次翻译的条目，`skipped` 是本次判定为技术文本而跳过的条目及分类原因，`autoEntries` 是词典中所有自动翻译词条的累计清单（即使某次运行没有新候选需要翻译也会生成）。
+`translation-report.json` 记录了本次命中的词条、替换次数和待审核候选，便于复核生成结果。启用自动翻译时，包内还会生成 `auto-translation-report.json`：其中 `translated` 是本次翻译的条目，`skipped` 是本次跳过的技术文本及分类原因，`autoEntries` 是词典中所有自动翻译词条的累计清单（即使某次运行没有新候选需要翻译也会生成）。
 
 当前生成器处理 `main.js` 和 `renderer.js`。独立的崩溃页面脚本 `crash.js` 不在处理范围内，因此崩溃页面仍可能显示英文。
 

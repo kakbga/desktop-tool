@@ -7,7 +7,7 @@
 const CATEGORY_LABELS = {
   'ui-copy': '界面文案',
   'empty': '空白文本',
-  'no-letters': '没有英文单词',
+  'no-letters': '没有英文内容',
   'non-english': '已含中文或其他文字',
   'too-long': '过长文本',
   'log-record': '日志记录',
@@ -20,17 +20,7 @@ const CATEGORY_LABELS = {
   'placeholder': '含变量占位符',
   'fragment': '不完整的半句',
   'single-word': '孤立的单个词',
-  'out-of-scope': '不在汉化范围',
   'skip-list': '人工排除',
-}
-
-// 只有这些源码里的字符串才可能出现在待审核清单里。
-const CANDIDATE_SOURCE = /^app\/src\/(?:ui|main-process\/menu)\//
-const EXCLUDED_SOURCE = /(?:dispatcher|stores|build-test-menu|\/test-|dds-converter|syntax-highlighting)/
-
-function inCandidateScope(source) {
-  if (typeof source !== 'string') return true
-  return CANDIDATE_SOURCE.test(source) && !EXCLUDED_SOURCE.test(source)
 }
 
 // 这些名字在翻译结果中必须原样保留，既用于判定“整条就是产品名”，
@@ -96,6 +86,7 @@ const ERROR_KEYWORD = /\b(?:failed|failure|error|invalid|unable|cannot|couldn't|
 const PLACEHOLDER = /\$\{|\{[A-Za-z0-9_]+\}|%[sd]\b|%\d+\$[sd]/
 const TRAILING_FRAGMENT = /[:,'"\u2018\u2019\u201c\u201d(\[{]$/
 const LEADING_FRAGMENT = /^['"\u2018\u2019\u201c\u201d(\[{]/
+const LABEL_WITH_VALUE = /^[A-Z][A-Za-z]{1,15}:\s+$/
 const SINGLE_CAPITALIZED_WORD = /^[A-Z][a-z]{2,}$/
 
 function count(text, character) {
@@ -170,10 +161,10 @@ function matchesError(text) {
  * 判定一条候选是否是可以自动翻译的界面文案。
  *
  * @param {string} value 候选原文
- * @param {{ context?: 'ui'|'error'|'log'|'code'|null, source?: string, skipTexts?: Set<string> }} [options]
+ * @param {{ context?: 'ui'|'error'|'log'|'code'|null, skipTexts?: Set<string> }} [options]
  *   context 由生成器从语法树推断：'error' 表示字符串是 Error/异常上报的参数，
  *   'log' 表示是 console/计时器/日志调用的参数，'code' 表示是选择器或事件名等代码参数，
- *   'ui' 表示会直接渲染到界面。source 是源码位置，用来判断是否在汉化范围内。
+ *   'ui' 表示会直接渲染到界面。
  * @returns {{ kind: 'ui-copy'|'technical', category: string, label: string }}
  */
 function classifyCandidate(value, options = {}) {
@@ -183,11 +174,9 @@ function classifyCandidate(value, options = {}) {
   const skipTexts = options.skipTexts
 
   if (skipTexts && skipTexts.has(text)) return technical('skip-list')
-  if (!inCandidateScope(options.source)) return technical('out-of-scope')
   if (!trimmed) return technical('empty')
   if (CJK.test(text)) return technical('non-english')
-  // 至少有一个像英语单词的三字母以上片段。SVG 路径、图标坐标这类数据只有单字母指令。
-  if (!/[A-Za-z]{3,}/.test(trimmed)) return technical('no-letters')
+  if (!/[A-Za-z]/.test(trimmed)) return technical('no-letters')
   if (trimmed.length > 200) return technical('too-long')
 
   // 语法树上下文优先：日志、异常和 DOM 选择器里的字符串即使像句子也不是界面文案。
@@ -203,14 +192,16 @@ function classifyCandidate(value, options = {}) {
   if (matchesLog(trimmed)) return technical('log-record')
   if (matchesError(trimmed)) return technical('error-record')
   if (PLACEHOLDER.test(text)) return technical('placeholder')
+  // “Name: ”“Path: ”这类短标签后面会拼接具体值，是界面上真实可见的文案。
+  if (LABEL_WITH_VALUE.test(text)) return uiCopy()
   if (!isBalanced(trimmed)) return technical('fragment')
   if (LEADING_FRAGMENT.test(trimmed)) return technical('fragment')
   if (TRAILING_FRAGMENT.test(trimmed)) return technical('fragment')
 
   const words = trimmed.split(/\s+/).filter(Boolean)
   if (words.length === 1) {
-    // 界面上完整的单个单词（例如 Options）可以翻译；带空格前缀的残句不算。
-    if (context === 'ui' && text === trimmed && SINGLE_CAPITALIZED_WORD.test(trimmed)) return uiCopy()
+    // 界面上的单个单词（例如 Options）可以翻译，其他孤立词留给人工。
+    if (context === 'ui' && SINGLE_CAPITALIZED_WORD.test(trimmed)) return uiCopy()
     return technical('single-word')
   }
 
@@ -229,18 +220,6 @@ function uiCopy() {
 }
 
 /**
- * 判定一条字符串是否值得放进待审核清单。清单要覆盖“还没翻译、可能值得人工看一眼”
- * 的字符串，所以这里沿用较宽松的历史规则；是否会自动翻译仍由 classifyCandidate 决定。
- */
-function isReviewCandidate(value, options = {}) {
-  if (typeof value !== 'string') return false
-  if (!inCandidateScope(options.source)) return false
-  if (options.displayFragment && value.length <= 1200 && /[A-Za-z]/.test(value) && !/https?:|[{};]/.test(value)) return true
-  if (value.length < 4 || value.length > 1200 || /https?:|[{};]|^\[|^--|^[a-z]+-\w+|^(?:Failed|Unknown|Unexpected|Unsupported|Error loading|Tried to|Expecting|Invalid .*type)/.test(value)) return false
-  return /[a-z][a-z] (?:[A-Za-z]|$)|^[A-Z][a-z]+(?: [A-Z][a-z]+)*[.!?…]?$/.test(value)
-}
-
-/**
  * 找出原文中的产品名，供译后校验使用：译文必须保留这些名字。
  */
 function findProtectedTerms(text) {
@@ -252,9 +231,7 @@ function findProtectedTerms(text) {
 
 module.exports = {
   classifyCandidate,
-  isReviewCandidate,
   findProtectedTerms,
-  inCandidateScope,
   CATEGORY_LABELS,
   BRAND_NAMES,
 }

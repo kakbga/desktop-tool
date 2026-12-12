@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
 const { candidates, parse, visit, acornVersion } = require('./javascript.cjs')
-const { classifyCandidate, isReviewCandidate } = require('./candidate-policy.cjs')
+const { classifyCandidate } = require('./candidate-policy.cjs')
 
 const projectRoot = path.resolve(__dirname, '..')
 const hash = data => crypto.createHash('sha256').update(data).digest('hex')
@@ -50,16 +50,26 @@ function taggedTemplate(ancestors) {
   return ancestors.some((node, index) => node.type === 'TaggedTemplateExpression' && ancestors[index+1] === node.quasi)
 }
 
+function pendingCandidate(value, origin, displayFragment) {
+  if (!/^app\/src\/(?:ui|main-process\/menu)\//.test(origin.source)) return false
+  if (/(?:dispatcher|stores|build-test-menu|\/test-|dds-converter|syntax-highlighting)/.test(origin.source)) return false
+  if (displayFragment && value.length <= 1200 && /[A-Za-z]/.test(value) && !/https?:|[{};]/.test(value)) return true
+  if (value.length < 4 || value.length > 1200 || /https?:|[{};]|^\[|^--|^[a-z]+-\w+|^(?:Failed|Unknown|Unexpected|Unsupported|Error loading|Tried to|Expecting|Invalid .*type)/.test(value)) return false
+  return /[a-z][a-z] (?:[A-Za-z]|$)|^[A-Z][a-z]+(?: [A-Z][a-z]+)*[.!?…]?$/.test(value)
+}
+
 function patch(source, mapFile, dictionary) {
   const { ast, list } = candidates(source, mapFile)
   const edits = [], pending = new Map(), applied = new Map()
   for (const { node, value, origin, ancestors, displayFragment, context } of list) {
     const entry = dictionary.get(value)
     if (!entry || !entry.sources.includes(origin.source)) {
-      const key = `${origin.source}\0${value}`
-      if (!pending.has(key) && isReviewCandidate(value, { source: origin.source, displayFragment })) {
-        const decision = classifyCandidate(value, { context, source: origin.source })
-        pending.set(key, { text: value, source: origin.source, line: origin.line, kind: decision.kind, category: decision.category, label: decision.label })
+      if (pendingCandidate(value, origin, displayFragment)) {
+        const key = `${origin.source}\0${value}`
+        if (!pending.has(key)) {
+          const decision = classifyCandidate(value, { context })
+          pending.set(key, { text: value, source: origin.source, line: origin.line, kind: decision.kind, category: decision.category, label: decision.label })
+        }
       }
       continue
     }
