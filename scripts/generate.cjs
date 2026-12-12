@@ -3,6 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
 const { candidates, parse, visit, acornVersion } = require('./javascript.cjs')
+const { classifyCandidate } = require('./candidate-policy.cjs')
 
 const projectRoot = path.resolve(__dirname, '..')
 const hash = data => crypto.createHash('sha256').update(data).digest('hex')
@@ -60,12 +61,15 @@ function pendingCandidate(value, origin, displayFragment) {
 function patch(source, mapFile, dictionary) {
   const { ast, list } = candidates(source, mapFile)
   const edits = [], pending = new Map(), applied = new Map()
-  for (const { node, value, origin, ancestors, displayFragment } of list) {
+  for (const { node, value, origin, ancestors, displayFragment, context } of list) {
     const entry = dictionary.get(value)
     if (!entry || !entry.sources.includes(origin.source)) {
       if (pendingCandidate(value, origin, displayFragment)) {
         const key = `${origin.source}\0${value}`
-        if (!pending.has(key)) pending.set(key, { text: value, source: origin.source, line: origin.line })
+        if (!pending.has(key)) {
+          const decision = classifyCandidate(value, { context })
+          pending.set(key, { text: value, source: origin.source, line: origin.line, kind: decision.kind, category: decision.category, label: decision.label })
+        }
       }
       continue
     }

@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([string]$AppPath, [string]$OutputDirectory)
+param([string]$AppPath, [string]$OutputDirectory, [switch]$AutoTranslate)
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
 $nodeCommand = Get-Command node -CommandType Application -ErrorAction SilentlyContinue
@@ -18,17 +18,44 @@ foreach ($candidate in $nodeCandidates | Select-Object -Unique) {
     }
 }
 if ($null -eq $nodeExecutable) { throw '请安装 Node.js 22 或更高版本，再重新生成。' }
-$arguments = @((Join-Path $PSScriptRoot 'generate.cjs'))
-if ($AppPath) { $arguments += @('--app', $AppPath) }
-if ($OutputDirectory) { $arguments += @('--output', $OutputDirectory) }
-$previousEncoding = [Console]::OutputEncoding
-try {
-    [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
-    & $nodeExecutable @arguments
-    if ($LASTEXITCODE -ne 0) { throw '翻译包生成失败。' }
-} finally { [Console]::OutputEncoding = $previousEncoding }
+
 $output = Join-Path $project 'dist'
 if ($OutputDirectory) { $output = $OutputDirectory }
+
+function Invoke-Node([string[]]$arguments) {
+    $previousEncoding = [Console]::OutputEncoding
+    try {
+        [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+        & $nodeExecutable @arguments
+        if ($LASTEXITCODE -ne 0) { throw "命令执行失败：node $($arguments -join ' ')" }
+    } finally { [Console]::OutputEncoding = $previousEncoding }
+}
+
+function Invoke-Generate {
+    $arguments = @((Join-Path $PSScriptRoot 'generate.cjs'))
+    if ($AppPath) { $arguments += @('--app', $AppPath) }
+    if ($OutputDirectory) { $arguments += @('--output', $OutputDirectory) }
+    Invoke-Node $arguments
+}
+
+# 第一步：生成候选清单和汉化包。
+Invoke-Generate
+
+if ($AutoTranslate) {
+    # 第二步：把看起来像界面文案的候选交给 DeepL，并写入词典。
+    $resultPath = Join-Path $output 'auto-translation-result.json'
+    Invoke-Node @((Join-Path $PSScriptRoot 'translate-candidates.cjs'), '--dist', $output, '--result', $resultPath)
+    if (-not (Test-Path -LiteralPath $resultPath)) { throw "找不到自动翻译结果：$resultPath" }
+    $result = Get-Content -LiteralPath $resultPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($result.dictionaryChanged) {
+        # 第三步：词典已更新，重新生成汉化包并刷新统计。
+        Write-Host '词典已更新，重新生成汉化包…'
+        Invoke-Generate
+    } else {
+        Write-Host '词典没有变化，无需重新生成。'
+    }
+}
+
 $directory = Get-ChildItem -LiteralPath $output -Directory -Filter 'app-*' |
     Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'manifest.json') } |
     Sort-Object { (Get-Item -LiteralPath (Join-Path $_.FullName 'manifest.json')).LastWriteTimeUtc } -Descending |

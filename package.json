@@ -1,9 +1,13 @@
 {
   "name": "github-desktop-chinese-language-pack",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "GitHub Desktop Windows 简体中文汉化包生成器",
   "license": "MIT",
   "engines": { "node": ">=22" },
-  "scripts": { "generate": "node scripts/generate.cjs" }
+  "scripts": {
+    "generate": "node scripts/generate.cjs",
+    "translate": "node scripts/translate-candidates.cjs",
+    "test": "node --test scripts/tests/candidate-policy.test.cjs scripts/tests/translate-candidates.test.cjs"
+  }
 }

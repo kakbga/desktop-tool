@@ -75,6 +75,39 @@ function displayFragment(node, parent, ancestors) {
     !call.callee.computed && call.callee.property.name === 'createElement' &&
     call.arguments.indexOf(expression) >= 2
 }
+// 这些调用的第一个参数是选择器、事件名或属性名，属于代码而不是界面文案。
+const codeCallNames = /^(?:querySelector|querySelectorAll|getElementById|getElementsByClassName|getElementsByTagName|closest|matches|addEventListener|removeEventListener|setAttribute|getAttribute|hasAttribute|removeAttribute)$/
+
+// 语法树上下文比文案本身更能说明字符串的用途：Error/异常上报参数是报错记录，
+// console/计时器参数是日志，createElement 子节点才是会渲染到界面的文案。
+function contextKind(node, parent, ancestors, displayFragment) {
+  if (parent?.type === 'CallExpression' && parent.arguments[0] === node) {
+    const callee = parent.callee
+    const name = callee.type === 'Identifier' ? callee.name : callee.type === 'MemberExpression' && !callee.computed ? callee.property.name : undefined
+    if (name !== undefined && codeCallNames.test(name)) return 'code'
+  }
+  for (let index = ancestors.length - 1; index >= 0; index--) {
+    const ancestor = ancestors[index]
+    if (ancestor.type === 'ThrowStatement') return 'error'
+    if (ancestor.type === 'NewExpression' && ancestor.callee?.type === 'Identifier' && /^(?:Error|[A-Z]\w*Error)$/.test(ancestor.callee.name)) return 'error'
+    if (ancestor.type !== 'CallExpression') continue
+    const callee = ancestor.callee
+    if (callee.type === 'Identifier') {
+      if (/^(?:send(?:NonFatal|Fatal)?Exception|assert|invariant|fail)$/.test(callee.name)) return 'error'
+      if (/^(?:log|debug|trace|info|warn|error|startTimer|measure|time|timeEnd)$/.test(callee.name)) return 'log'
+    } else if (callee.type === 'MemberExpression' && !callee.computed) {
+      const object = callee.object.type === 'Identifier' ? callee.object.name : ''
+      const property = callee.property.name
+      if (/^(?:console|logger)$/.test(object)) return property === 'error' ? 'error' : 'log'
+      if (object === 'log' || property === 'startTimer') return 'log'
+    }
+  }
+  if (displayFragment) return 'ui'
+  const property = [parent, ...ancestors.slice().reverse()].find(n => n?.type === 'Property')
+  if (property && property.key !== node && property.value && displayKeys.has(property.key.name ?? property.key.value)) return 'ui'
+  return null
+}
+
 function eligible(node, parent, ancestors, origin) {
   if (!origin || !/^app\/src\//.test(origin.source)) return false
   const value = node.type === 'TemplateElement' ? node.value.cooked : node.value
@@ -112,9 +145,20 @@ function candidates(source, mapPath) {
     // JSX text is sometimes explicitly unmapped. Its enclosing JSX call still
     // identifies the original component; never infer scope from adjacent text.
     const origin = lookup(node.loc.start) || (parent?.loc ? lookup(parent.loc.start) : null)
-    if (eligible(node, parent, ancestors, origin)) list.push({ node, value: node.type === 'TemplateElement' ? node.value.cooked : node.value, origin, parent, ancestors, displayFragment: displayFragment(node, parent, ancestors) })
+    if (eligible(node, parent, ancestors, origin)) {
+      const fragment = displayFragment(node, parent, ancestors)
+      list.push({
+        node,
+        value: node.type === 'TemplateElement' ? node.value.cooked : node.value,
+        origin,
+        parent,
+        ancestors,
+        displayFragment: fragment,
+        context: contextKind(node, parent, ancestors, fragment),
+      })
+    }
   })
   return { ast, list }
 }
 
-module.exports = { parse, visit, candidates, sourceLookup, eligible, acornVersion: acorn.version }
+module.exports = { parse, visit, candidates, sourceLookup, eligible, contextKind, displayFragment, acornVersion: acorn.version }
