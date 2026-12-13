@@ -9,4 +9,4 @@
 *.cmd text eol=crlf
 
 # Package checksums require these generated bundles to retain their exact bytes.
-app-*/resources/app/*.js -text
+dist/app-*/resources/app/*.js -text
