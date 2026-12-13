@@ -14776,6 +14776,27 @@
       "sources": [
         "app/src/ui/repository-account/manage-account-repositories-dialog.tsx"
       ]
+    },
+    {
+      "text": "Branch: ",
+      "translation": "分支： ",
+      "sources": [
+        "app/src/ui/worktrees/worktree-list-item.tsx"
+      ]
+    },
+    {
+      "text": "Commit: ",
+      "translation": "提交： ",
+      "sources": [
+        "app/src/ui/worktrees/worktree-list-item.tsx"
+      ]
+    },
+    {
+      "text": " (missing)",
+      "translation": "（已丢失）",
+      "sources": [
+        "app/src/ui/worktrees/worktree-list-item.tsx"
+      ]
     }
   ]
 }
