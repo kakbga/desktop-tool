@@ -170,15 +170,20 @@ jobs:
             $reportFile = Get-ChildItem -LiteralPath $extractDirectory -Recurse -File -Filter 'translation-report.json' | Select-Object -First 1
             if ($null -eq $reportFile) { throw '现有 Release 汉化包中找不到 translation-report.json。' }
             $reportPath = $reportFile.FullName
+            $autoReportPath = Join-Path $reportFile.DirectoryName 'auto-translation-report.json'
           } else {
             $reportPath = "dist/app-$env:UPSTREAM_VERSION/translation-report.json"
+            $autoReportPath = "dist/app-$env:UPSTREAM_VERSION/auto-translation-report.json"
           }
           if (-not (Test-Path -LiteralPath $reportPath)) { throw "找不到翻译统计报告：$reportPath" }
           $report = Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
           $uniqueCount = @($report.applied | ForEach-Object { $_.text } | Sort-Object -Unique -CaseSensitive).Count
           $pendingCount = @($report.pendingCandidates).Count
-          $dictionary = Get-Content -LiteralPath 'locales/zh-CN.json' -Raw -Encoding UTF8 | ConvertFrom-Json
-          $autoCount = @($dictionary.entries | Where-Object { $_.auto -eq $true }).Count
+          $autoCount = 0
+          if (Test-Path -LiteralPath $autoReportPath) {
+            $autoReport = Get-Content -LiteralPath $autoReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            $autoCount = [int]$autoReport.summary.autoEntries
+          }
           $replacementCount = 0
           foreach ($file in $report.files.PSObject.Properties) { $replacementCount += [int]$file.Value.occurrences }
 
