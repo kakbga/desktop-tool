@@ -10688,7 +10688,8 @@
         "app/src/ui/multi-commit-operation/dialog/copilot-resolution-helpers.ts",
         "app/src/ui/repository-account/repository-account-dialog.tsx",
         "app/src/ui/repository-account/confirm-account-sign-out.tsx",
-        "app/src/ui/preferences/git.tsx"
+        "app/src/ui/preferences/git.tsx",
+        "app/src/ui/changes/commit-message-avatar.tsx"
       ]
     },
     {
