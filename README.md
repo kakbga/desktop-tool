@@ -91,6 +91,13 @@ $env:DEEPL_AUTH_KEY = '你的 DeepL API Key'
 
 两个生成命令默认只生成汉化包，不调用翻译；加 `-AutoTranslate` 才会调用自动翻译，没有设置 `DEEPL_AUTH_KEY` 时跳过翻译、照常生成和打包。
 
+想临时启用一次自动翻译，在当前 PowerShell 窗口设置变量后运行，关掉窗口就失效：
+
+```powershell
+$env:DEEPL_AUTH_KEY = '你的Key'
+.\generate.cmd -AutoTranslate
+```
+
 成功后，包和 ZIP 位于 `dist/`：
 
 ```text
