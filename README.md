@@ -96,6 +96,8 @@ dist/
 ├── app-版本号/                         # 解压后的汉化包
 └── GitHubDesktop-版本号-zh-CN.zip      # 可分发的 ZIP
 ```
+
+`app-版本号/` 解包目录会随工作流同步提交到仓库；ZIP 不入库。
 <!--
 ## 目录结构
 
@@ -126,7 +128,7 @@ desktop-tool/
 │   ├── restore.cmd                   # 汉化包内恢复脚本模板
 │   ├── restore.ps1                   # 恢复原版程序文件
 │   └── translate-candidates.cjs      # 调用 DeepL 翻译候选并写入词典
-├── dist/                             # 本地生成的汉化包和 ZIP（不会提交）
+├── dist/                             # 解包目录随同步提交；ZIP 不入库
 ├── work/                             # 远程下载和解包时创建（不会提交）
 ├── generate.cmd                      # 使用本机已安装版本生成
 ├── generate-latest.cmd               # 下载官方最新稳定版并生成

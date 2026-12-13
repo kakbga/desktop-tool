@@ -259,6 +259,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add README.md
+          if (Test-Path -LiteralPath 'dist') { git add dist }
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) {
             $LASTEXITCODE = 0
@@ -267,7 +268,7 @@ jobs:
           }
           # 运行期间可能有别的提交（例如上一次运行刚更新了 README），内容已更新时跳过。
           git fetch --quiet origin $env:REF_NAME
-          git diff --quiet "origin/$env:REF_NAME" -- README.md
+          git diff --cached --quiet "origin/$env:REF_NAME"
           if ($LASTEXITCODE -eq 0) {
             $LASTEXITCODE = 0
             Write-Host 'README 统计已由其他运行更新，无需提交。'

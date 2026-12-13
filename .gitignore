@@ -1,4 +1,5 @@
-dist/
+dist/*.zip
+dist/auto-translation-result.json
 work/
 node_modules/
 *.tmp
