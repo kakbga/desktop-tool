@@ -1,0 +1,869 @@
+{
+  "provider": "deepl",
+  "targetLang": "ZH",
+  "summary": {
+    "candidates": 137,
+    "uiCopy": 0,
+    "translated": 0,
+    "added": 0,
+    "sourcesAdded": 0,
+    "skipped": 137,
+    "autoEntries": 4,
+    "warnings": []
+  },
+  "translated": [],
+  "skipped": [
+    {
+      "text": "Unable to get spell check menu items  - no electron context-menu event",
+      "source": "app/src/main-process/menu/build-spell-check-menu.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "GitHub Desktop",
+      "source": "app/src/ui/lib/app-proxy.ts",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Executing ",
+      "source": "app/src/ui/lib/git-perf.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": " (took ",
+      "source": "app/src/ui/lib/git-perf.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": " took ",
+      "source": "app/src/ui/lib/timing.ts",
+      "category": "identifier",
+      "label": "内部标识或技术名词"
+    },
+    {
+      "text": "Error parsing updates url",
+      "source": "app/src/ui/lib/update-store.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Error updating priority update status",
+      "source": "app/src/ui/lib/update-store.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Unable show item in folder '",
+      "source": "app/src/ui/main-process-proxy.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Unable to retrieve file information for ",
+      "source": "app/src/ui/main-process-proxy.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Preventing direct open of path '",
+      "source": "app/src/ui/main-process-proxy.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "' because it was identified as an application bundle",
+      "source": "app/src/ui/main-process-proxy.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Unable to confirm revealing folder '",
+      "source": "app/src/ui/main-process-proxy.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Unable to reveal folder '",
+      "source": "app/src/ui/main-process-proxy.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Trying to get the folder contents of a non-folder at '",
+      "source": "app/src/ui/main-process-proxy.ts",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": " as it is outside the bounds",
+      "source": "app/src/ui/lib/list/section-list.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "' as it is outside the bounds",
+      "source": "app/src/ui/lib/list/section-list.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Invalid selected rows that contained a negative number passed to SectionList component. This will cause keyboard navigation and focus problems.",
+      "source": "app/src/ui/lib/list/section-list.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "Ctrl",
+      "source": "app/src/ui/repositories-list/repositories-list.tsx",
+      "category": "keyboard-shortcut",
+      "label": "快捷键"
+    },
+    {
+      "text": "Shift",
+      "source": "app/src/ui/repositories-list/repositories-list.tsx",
+      "category": "keyboard-shortcut",
+      "label": "快捷键"
+    },
+    {
+      "text": " as it is outside the bounds of the array [0, ",
+      "source": "app/src/ui/lib/list/list.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "' as it is outside the bounds of the array [0, ",
+      "source": "app/src/ui/lib/list/list.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Invalid selected rows that contained a negative number passed to List component. This will cause keyboard navigation and focus problems.",
+      "source": "app/src/ui/lib/list/list.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "Unable to set cursor position when element is null",
+      "source": "app/src/ui/autocompletion/autocompleting-text-input.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "The regex (",
+      "source": "app/src/ui/autocompletion/autocompleting-text-input.tsx",
+      "category": "code-snippet",
+      "label": "代码片段"
+    },
+    {
+      "text": ") returned from ",
+      "source": "app/src/ui/autocompletion/autocompleting-text-input.tsx",
+      "category": "fragment",
+      "label": "不完整的半句"
+    },
+    {
+      "text": " isn't global, but it should be!",
+      "source": "app/src/ui/autocompletion/autocompleting-text-input.tsx",
+      "category": "fragment",
+      "label": "不完整的半句"
+    },
+    {
+      "text": "Avatar tokens are only available for ghe.com",
+      "source": "app/src/ui/lib/avatar.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "No account found for endpoint",
+      "source": "app/src/ui/lib/avatar.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "Avatar token missing",
+      "source": "app/src/ui/lib/avatar.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "Avatar URL already resolved or endpoint is missing",
+      "source": "app/src/ui/lib/avatar.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "Email does not appear to be a bot email",
+      "source": "app/src/ui/lib/avatar.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "No avatar url returned from API",
+      "source": "app/src/ui/lib/avatar.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": ":scope > div.dialog-header button.close",
+      "source": "app/src/ui/dialog/dialog.tsx",
+      "category": "code-snippet",
+      "label": "代码片段"
+    },
+    {
+      "text": ".gitignore",
+      "source": "app/src/ui/repository-settings/git-ignore.tsx",
+      "category": "file-name",
+      "label": "文件名或路径"
+    },
+    {
+      "text": "GitHub Enterprise",
+      "source": "app/src/ui/lib/git-email-not-found-warning.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "(GitHub Enterprise)",
+      "source": "app/src/ui/lib/git-config-user-form.tsx",
+      "category": "fragment",
+      "label": "不完整的半句"
+    },
+    {
+      "text": "RepositorySettings: unable to read root .gitignore file for ",
+      "source": "app/src/ui/repository-settings/repository-settings.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "RepositorySettings: unable to set remote URL at ",
+      "source": "app/src/ui/repository-settings/repository-settings.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "RepositorySettings: unable to save gitignore at ",
+      "source": "app/src/ui/repository-settings/repository-settings.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "RepositorySettings: unable to update Git identity at ",
+      "source": "app/src/ui/repository-settings/repository-settings.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Enter",
+      "source": "app/src/ui/app-menu/menu-pane.tsx",
+      "category": "keyboard-shortcut",
+      "label": "快捷键"
+    },
+    {
+      "text": "Ctrl",
+      "source": "app/src/ui/branches/no-branches.tsx",
+      "category": "keyboard-shortcut",
+      "label": "快捷键"
+    },
+    {
+      "text": "Shift",
+      "source": "app/src/ui/branches/no-branches.tsx",
+      "category": "keyboard-shortcut",
+      "label": "快捷键"
+    },
+    {
+      "text": "\n        </head>\n        <body class=\"markdown-body\">\n          <div id=\"content\">\n          ",
+      "source": "app/src/ui/lib/sandboxed-markdown.tsx",
+      "category": "code-snippet",
+      "label": "代码片段"
+    },
+    {
+      "text": "No oldLineNumber for ",
+      "source": "app/src/ui/diff/side-by-side-diff.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "No newLineNumber for ",
+      "source": "app/src/ui/diff/side-by-side-diff.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": " value for ",
+      "source": "app/src/ui/diff/side-by-side-diff.tsx",
+      "category": "fragment",
+      "label": "不完整的半句"
+    },
+    {
+      "text": "keyboard selection toggle despite no file - what?",
+      "source": "app/src/ui/changes/sidebar.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "The DropdownSuggestedActions component was provided an empty array. It requires an array of at least one item.",
+      "source": "app/src/ui/suggested-actions/dropdown-suggested-action.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "Could not find matching menu item for ",
+      "source": "app/src/ui/changes/no-changes.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Could not find matching menu item for 'create-pull-request'",
+      "source": "app/src/ui/changes/no-changes.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Could not find matching menu item for 'preview-pull-request'",
+      "source": "app/src/ui/changes/no-changes.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Atom",
+      "source": "app/src/ui/tutorial/tutorial-panel.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Ctrl",
+      "source": "app/src/ui/tutorial/tutorial-panel.tsx",
+      "category": "keyboard-shortcut",
+      "label": "快捷键"
+    },
+    {
+      "text": "Shift",
+      "source": "app/src/ui/tutorial/tutorial-panel.tsx",
+      "category": "keyboard-shortcut",
+      "label": "快捷键"
+    },
+    {
+      "text": "README.md",
+      "source": "app/src/ui/tutorial/tutorial-panel.tsx",
+      "category": "file-name",
+      "label": "文件名或路径"
+    },
+    {
+      "text": "Git",
+      "source": "app/src/ui/tutorial/welcome.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "GitHub",
+      "source": "app/src/ui/tutorial/welcome.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "GitHub Desktop",
+      "source": "app/src/ui/tutorial/welcome.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": " branch-name-warning branch-name-error",
+      "source": "app/src/ui/lib/ref-name-text-box.tsx",
+      "category": "code-snippet",
+      "label": "代码片段"
+    },
+    {
+      "text": "GitHub Desktop",
+      "source": "app/src/ui/welcome/start.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Arm64",
+      "source": "app/src/ui/banners/update-available.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "GitHub Enterprise",
+      "source": "app/src/ui/preferences/accounts.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Git Credential Manager",
+      "source": "app/src/ui/preferences/advanced.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "main",
+      "source": "app/src/ui/preferences/git.tsx",
+      "category": "identifier",
+      "label": "内部标识或技术名词"
+    },
+    {
+      "text": "master",
+      "source": "app/src/ui/preferences/git.tsx",
+      "category": "identifier",
+      "label": "内部标识或技术名词"
+    },
+    {
+      "text": "GitHub Copilot",
+      "source": "app/src/ui/preferences/integrations.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "GitHub Copilot",
+      "source": "app/src/ui/lib/copilot-model-picker.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "GitHub Enterprise",
+      "source": "app/src/ui/preferences/copilot.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Copilot",
+      "source": "app/src/ui/preferences/preferences.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Git",
+      "source": "app/src/ui/preferences/preferences.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Azure",
+      "source": "app/src/ui/preferences/copilot-custom-providers-dialog.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Anthropic",
+      "source": "app/src/ui/preferences/copilot-custom-providers-dialog.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Azure",
+      "source": "app/src/ui/copilot/edit-byok-provider-dialog.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Anthropic",
+      "source": "app/src/ui/copilot/edit-byok-provider-dialog.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "gpt-4o",
+      "source": "app/src/ui/copilot/edit-byok-model-dialog.tsx",
+      "category": "identifier",
+      "label": "内部标识或技术名词"
+    },
+    {
+      "text": "llama3",
+      "source": "app/src/ui/copilot/edit-byok-model-dialog.tsx",
+      "category": "identifier",
+      "label": "内部标识或技术名词"
+    },
+    {
+      "text": "SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace, 'Apple Color Emoji', 'Segoe UI', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+      "source": "app/src/ui/get-monospace-font-family.ts",
+      "category": "code-snippet",
+      "label": "代码片段"
+    },
+    {
+      "text": "Unable to resolve repository creation destination",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Unable to determine repository type",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "createRepository: creation failed at ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "createRepository: the directory at ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": " is not valid",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "createRepository: unable to initialize a Git repository at ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "createRepository: unable to write README at ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": ". Only names returned from getGitIgnoreNames() can be used.",
+      "source": "app/src/ui/add-repository/gitignores.ts",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "createRepository: unable to write .gitignore file at ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "createRepository: unable to write .git/description file at ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "createRepository: unable to write LICENSE at ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "# Auto detect text files and perform LF normalization\n* text=auto\n",
+      "source": "app/src/ui/add-repository/git-attributes.ts",
+      "category": "code-snippet",
+      "label": "代码片段"
+    },
+    {
+      "text": "createRepository: unable to write .gitattributes at ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "createRepository: unable to get status for ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "createRepository: initial commit failed at ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "createRepository: unable to assign @",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": " to ",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "README.md",
+      "source": "app/src/ui/add-repository/create-repository.tsx",
+      "category": "file-name",
+      "label": "文件名或路径"
+    },
+    {
+      "text": "hubot/cool-repo",
+      "source": "app/src/ui/clone-repository/clone-generic-repository.tsx",
+      "category": "file-name",
+      "label": "文件名或路径"
+    },
+    {
+      "text": "GitHub",
+      "source": "app/src/ui/clone-repository/clone-repository.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "URL",
+      "source": "app/src/ui/clone-repository/clone-repository.tsx",
+      "category": "identifier",
+      "label": "内部标识或技术名词"
+    },
+    {
+      "text": "CloneRepository: Path validation failed. Error: ",
+      "source": "app/src/ui/clone-repository/clone-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "CloneRepository: clone failed to complete to ",
+      "source": "app/src/ui/clone-repository/clone-repository.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "create branch",
+      "source": "app/src/ui/create-branch/create-branch-dialog.tsx",
+      "category": "fragment",
+      "label": "不完整的半句"
+    },
+    {
+      "text": "GitHub Copilot",
+      "source": "app/src/ui/copilot-app/copilot-app-not-found-dialog.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "GitHub Desktop",
+      "source": "app/src/ui/about/about.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Couldn't get the repository's description",
+      "source": "app/src/ui/publish-repository/publish.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Couldn't parse licenses!",
+      "source": "app/src/ui/acknowledgements/acknowledgements.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "GitHub Desktop",
+      "source": "app/src/ui/acknowledgements/acknowledgements.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "GitHub",
+      "source": "app/src/ui/acknowledgements/acknowledgements.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "support@github.com",
+      "source": "app/src/ui/terms-and-conditions/terms-and-conditions.tsx",
+      "category": "identifier",
+      "label": "内部标识或技术名词"
+    },
+    {
+      "text": "Git LFS",
+      "source": "app/src/ui/lfs/initialize-lfs.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "Git LFS",
+      "source": "app/src/ui/changes/oversized-files-warning.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "stash and checkout",
+      "source": "app/src/ui/stash-changes/stash-and-switch-branch-dialog.tsx",
+      "category": "fragment",
+      "label": "不完整的半句"
+    },
+    {
+      "text": "Fork creation through API failed (",
+      "source": "app/src/ui/forks/create-fork-dialog.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "create tag",
+      "source": "app/src/ui/create-tag/create-tag-dialog.tsx",
+      "category": "fragment",
+      "label": "不完整的半句"
+    },
+    {
+      "text": "ConflictsDialog: onSubmit failed",
+      "source": "app/src/ui/multi-commit-operation/dialog/conflicts-dialog.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "ConflictsDialog: onAbort failed",
+      "source": "app/src/ui/multi-commit-operation/dialog/conflicts-dialog.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Copilot",
+      "source": "app/src/ui/multi-commit-operation/dialog/copilot-resolution-helpers.ts",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "] - Invalid state - ",
+      "source": "app/src/ui/multi-commit-operation/base-multi-commit-operation.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": " ended during ",
+      "source": "app/src/ui/multi-commit-operation/base-multi-commit-operation.tsx",
+      "category": "fragment",
+      "label": "不完整的半句"
+    },
+    {
+      "text": " account on",
+      "source": "app/src/ui/invalidated-token/invalidated-token.tsx",
+      "category": "fragment",
+      "label": "不完整的半句"
+    },
+    {
+      "text": "GitHub Copilot",
+      "source": "app/src/ui/copilot/copilot-disclaimer.tsx",
+      "category": "product-name",
+      "label": "产品名"
+    },
+    {
+      "text": "App ready time: ",
+      "source": "app/src/ui/app.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Load time: ",
+      "source": "app/src/ui/app.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Renderer ready time: ",
+      "source": "app/src/ui/app.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "Could not determine repository type",
+      "source": "app/src/ui/app.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "#repository-sidebar button.commit-button",
+      "source": "app/src/ui/app.tsx",
+      "category": "code-snippet",
+      "label": "代码片段"
+    },
+    {
+      "text": "Attempted to open a popup of type '",
+      "source": "app/src/ui/app.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "' without an Id",
+      "source": "app/src/ui/app.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "Tip is not in a valid state, which is required to start the cherry-pick flow",
+      "source": "app/src/ui/app.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "ResizeObserver loop completed with undelivered notifications.",
+      "source": "app/src/ui/lib/uncaught-exception.ts",
+      "category": "code-snippet",
+      "label": "代码片段"
+    },
+    {
+      "text": "ResizeObserver loop limit exceeded",
+      "source": "app/src/ui/lib/uncaught-exception.ts",
+      "category": "code-snippet",
+      "label": "代码片段"
+    },
+    {
+      "text": "\n    at ",
+      "source": "app/src/ui/lib/uncaught-exception.ts",
+      "category": "identifier",
+      "label": "内部标识或技术名词"
+    },
+    {
+      "text": "Uncaught exception",
+      "source": "app/src/ui/index.tsx",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "Error",
+      "source": "app/src/ui/lib/uncaught-exception.ts",
+      "category": "error-record",
+      "label": "报错信息"
+    },
+    {
+      "text": "Database",
+      "source": "app/src/ui/index.tsx",
+      "category": "single-word",
+      "label": "孤立的单个词"
+    },
+    {
+      "text": "URL action ",
+      "source": "app/src/ui/index.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    },
+    {
+      "text": "CLI action ",
+      "source": "app/src/ui/index.tsx",
+      "category": "log-record",
+      "label": "日志记录"
+    }
+  ],
+  "autoEntries": [
+    {
+      "text": "The account used for GitHub API requests and HTTPS authentication.",
+      "translation": "此账户用于 GitHub API 请求和 HTTPS 身份验证。",
+      "sources": [
+        "app/src/ui/repository-settings/repository-settings.tsx"
+      ]
+    },
+    {
+      "text": " This also selects the commit identity used by GitHub Desktop.",
+      "translation": " 这也会选择 GitHub Desktop 使用的提交身份。",
+      "sources": [
+        "app/src/ui/repository-settings/repository-settings.tsx"
+      ]
+    },
+    {
+      "text": " This does not change your Git author name or email.",
+      "translation": " 这不会更改你的 Git 作者名称或邮箱。",
+      "sources": [
+        "app/src/ui/repository-settings/repository-settings.tsx"
+      ]
+    },
+    {
+      "text": "Name: ",
+      "translation": "名称： ",
+      "sources": [
+        "app/src/ui/worktrees/worktree-list-item.tsx"
+      ]
+    }
+  ]
+}
