@@ -89,6 +89,8 @@ $env:DEEPL_AUTH_KEY = '你的 DeepL API Key'
 | `generate.cmd` | 使用本机已安装的 GitHub Desktop 正式版生成。自动选择版本号最高的安装目录。 | 如果该版本已安装汉化，先运行对应包里的 `restore.cmd` 恢复原版。 |
 | `generate-latest.cmd` | 从 GitHub 官方下载最新 Windows x64 稳定版安装包，只解包，不会安装 GitHub Desktop，然后生成汉化包。 | 需要安装 7-Zip。 |
 
+两个生成命令默认只生成汉化包，不调用翻译；加 `-AutoTranslate` 才会调用自动翻译，没有设置 `DEEPL_AUTH_KEY` 时跳过翻译、照常生成和打包。
+
 成功后，包和 ZIP 位于 `dist/`：
 
 ```text
