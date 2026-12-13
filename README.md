@@ -50,12 +50,14 @@ GitHub Actions 每天北京时间 8:00 检查 GitHub Desktop 官方最新稳定�
 
 自动翻译新增的词条带有 `"auto": true` 标记，方便人工复核。译文不含中文、与原文相同或改动了产品名时，该候选会被拒绝并继续留在待审核清单。
 
-本地使用时先设置环境变量，再运行带 `-AutoTranslate` 的生成命令：
+本地也可以单独调用翻译脚本（只更新词典和报告，不会重新生成包；重新生成用下面“本地构建”里的命令）：
 
 ```powershell
 $env:DEEPL_AUTH_KEY = '你的 DeepL API Key'
-.\generate.cmd -AutoTranslate
+node scripts/translate-candidates.cjs --dist dist
 ```
+
+没有配置 `DEEPL_AUTH_KEY` 时脚本会跳过翻译并写一份报告。
 
 ## 安装或恢复
 
