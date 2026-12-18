@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "product": "GitHub Desktop",
+  "version": "4.0.1",
+  "locale": "zh-CN",
+  "dictionarySha256": "3ad5b4cc42a2ab3cda0f694c66651e468c8cc2bb4d78b9a34f62fec4f0c59699",
+  "files": {
+    "main.js": {
+      "originalSha256": "ed7b5643a4c802c666e4cadbed4751ef7d57b846b6da2df70d35cbd52c4aa15d",
+      "translatedSha256": "afdc587efd1b87d555f8beee1a904b1f40784eb0a5c613a833d909f8ac7eb36c",
+      "occurrences": 128
+    },
+    "renderer.js": {
+      "originalSha256": "df3eb963fd15715825a73f28309f16f559885dba9c1400c80b7baffaa4884bff",
+      "translatedSha256": "c78bc43d5cde6e77cee5690ee9c2a1118130b614a56c6e3df663227cfdd861e9",
+      "occurrences": 2473
+    }
+  }
+}

@@ -1,0 +1,1262 @@
+[
+  {
+    "file": "main.js",
+    "text": "Unable to get spell check menu items  - no electron context-menu event",
+    "source": "app/src/main-process/menu/build-spell-check-menu.ts",
+    "line": 23,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Desktop",
+    "source": "app/src/ui/lib/app-proxy.ts",
+    "line": 38,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Executing ",
+    "source": "app/src/ui/lib/git-perf.ts",
+    "line": 31,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": " (took ",
+    "source": "app/src/ui/lib/git-perf.ts",
+    "line": 31,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": " took ",
+    "source": "app/src/ui/lib/timing.ts",
+    "line": 7,
+    "kind": "technical",
+    "category": "identifier",
+    "label": "内部标识或技术名词"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Error parsing updates url",
+    "source": "app/src/ui/lib/update-store.ts",
+    "line": 232,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Error updating priority update status",
+    "source": "app/src/ui/lib/update-store.ts",
+    "line": 295,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Unable show item in folder '",
+    "source": "app/src/ui/main-process-proxy.ts",
+    "line": 97,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Unable to retrieve file information for ",
+    "source": "app/src/ui/main-process-proxy.ts",
+    "line": 158,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Preventing direct open of path '",
+    "source": "app/src/ui/main-process-proxy.ts",
+    "line": 195,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "' because it was identified as an application bundle",
+    "source": "app/src/ui/main-process-proxy.ts",
+    "line": 195,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Unable to confirm revealing folder '",
+    "source": "app/src/ui/main-process-proxy.ts",
+    "line": 136,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Unable to reveal folder '",
+    "source": "app/src/ui/main-process-proxy.ts",
+    "line": 143,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Trying to get the folder contents of a non-folder at '",
+    "source": "app/src/ui/main-process-proxy.ts",
+    "line": 172,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": " as it is outside the bounds",
+    "source": "app/src/ui/lib/list/section-list.tsx",
+    "line": 801,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "' as it is outside the bounds",
+    "source": "app/src/ui/lib/list/section-list.tsx",
+    "line": 983,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Invalid selected rows that contained a negative number passed to SectionList component. This will cause keyboard navigation and focus problems.",
+    "source": "app/src/ui/lib/list/section-list.tsx",
+    "line": 1460,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Ctrl",
+    "source": "app/src/ui/repositories-list/repositories-list.tsx",
+    "line": 424,
+    "kind": "technical",
+    "category": "keyboard-shortcut",
+    "label": "快捷键"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Shift",
+    "source": "app/src/ui/repositories-list/repositories-list.tsx",
+    "line": 430,
+    "kind": "technical",
+    "category": "keyboard-shortcut",
+    "label": "快捷键"
+  },
+  {
+    "file": "renderer.js",
+    "text": " as it is outside the bounds of the array [0, ",
+    "source": "app/src/ui/lib/list/list.tsx",
+    "line": 818,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "' as it is outside the bounds of the array [0, ",
+    "source": "app/src/ui/lib/list/list.tsx",
+    "line": 976,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Invalid selected rows that contained a negative number passed to List component. This will cause keyboard navigation and focus problems.",
+    "source": "app/src/ui/lib/list/list.tsx",
+    "line": 1364,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Unable to set cursor position when element is null",
+    "source": "app/src/ui/autocompletion/autocompleting-text-input.tsx",
+    "line": 614,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "The regex (",
+    "source": "app/src/ui/autocompletion/autocompleting-text-input.tsx",
+    "line": 768,
+    "kind": "technical",
+    "category": "code-snippet",
+    "label": "代码片段"
+  },
+  {
+    "file": "renderer.js",
+    "text": ") returned from ",
+    "source": "app/src/ui/autocompletion/autocompleting-text-input.tsx",
+    "line": 768,
+    "kind": "technical",
+    "category": "fragment",
+    "label": "不完整的半句"
+  },
+  {
+    "file": "renderer.js",
+    "text": " isn't global, but it should be!",
+    "source": "app/src/ui/autocompletion/autocompleting-text-input.tsx",
+    "line": 768,
+    "kind": "technical",
+    "category": "fragment",
+    "label": "不完整的半句"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Avatar tokens are only available for ghe.com",
+    "source": "app/src/ui/lib/avatar.tsx",
+    "line": 31,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "No account found for endpoint",
+    "source": "app/src/ui/lib/avatar.tsx",
+    "line": 36,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Avatar token missing",
+    "source": "app/src/ui/lib/avatar.tsx",
+    "line": 42,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Avatar URL already resolved or endpoint is missing",
+    "source": "app/src/ui/lib/avatar.tsx",
+    "line": 66,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Email does not appear to be a bot email",
+    "source": "app/src/ui/lib/avatar.tsx",
+    "line": 78,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "No avatar url returned from API",
+    "source": "app/src/ui/lib/avatar.tsx",
+    "line": 85,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": ":scope > div.dialog-header button.close",
+    "source": "app/src/ui/dialog/dialog.tsx",
+    "line": 565,
+    "kind": "technical",
+    "category": "code-snippet",
+    "label": "代码片段"
+  },
+  {
+    "file": "renderer.js",
+    "text": ".gitignore",
+    "source": "app/src/ui/repository-settings/git-ignore.tsx",
+    "line": 19,
+    "kind": "technical",
+    "category": "file-name",
+    "label": "文件名或路径"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Enterprise",
+    "source": "app/src/ui/lib/git-email-not-found-warning.tsx",
+    "line": 92,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "(GitHub Enterprise)",
+    "source": "app/src/ui/lib/git-config-user-form.tsx",
+    "line": 179,
+    "kind": "technical",
+    "category": "fragment",
+    "label": "不完整的半句"
+  },
+  {
+    "file": "renderer.js",
+    "text": "RepositorySettings: unable to read root .gitignore file for ",
+    "source": "app/src/ui/repository-settings/repository-settings.tsx",
+    "line": 116,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "RepositorySettings: unable to set remote URL at ",
+    "source": "app/src/ui/repository-settings/repository-settings.tsx",
+    "line": 481,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "RepositorySettings: unable to save gitignore at ",
+    "source": "app/src/ui/repository-settings/repository-settings.tsx",
+    "line": 497,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "RepositorySettings: unable to update Git identity at ",
+    "source": "app/src/ui/repository-settings/repository-settings.tsx",
+    "line": 563,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Enter",
+    "source": "app/src/ui/app-menu/menu-pane.tsx",
+    "line": 301,
+    "kind": "technical",
+    "category": "keyboard-shortcut",
+    "label": "快捷键"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Ctrl",
+    "source": "app/src/ui/branches/no-branches.tsx",
+    "line": 45,
+    "kind": "technical",
+    "category": "keyboard-shortcut",
+    "label": "快捷键"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Shift",
+    "source": "app/src/ui/branches/no-branches.tsx",
+    "line": 45,
+    "kind": "technical",
+    "category": "keyboard-shortcut",
+    "label": "快捷键"
+  },
+  {
+    "file": "renderer.js",
+    "text": "\n        </head>\n        <body class=\"markdown-body\">\n          <div id=\"content\">\n          ",
+    "source": "app/src/ui/lib/sandboxed-markdown.tsx",
+    "line": 161,
+    "kind": "technical",
+    "category": "code-snippet",
+    "label": "代码片段"
+  },
+  {
+    "file": "renderer.js",
+    "text": "No oldLineNumber for ",
+    "source": "app/src/ui/diff/side-by-side-diff.tsx",
+    "line": 1852,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "No newLineNumber for ",
+    "source": "app/src/ui/diff/side-by-side-diff.tsx",
+    "line": 1856,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": " value for ",
+    "source": "app/src/ui/diff/side-by-side-diff.tsx",
+    "line": 1995,
+    "kind": "technical",
+    "category": "fragment",
+    "label": "不完整的半句"
+  },
+  {
+    "file": "renderer.js",
+    "text": "keyboard selection toggle despite no file - what?",
+    "source": "app/src/ui/changes/sidebar.tsx",
+    "line": 358,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "The DropdownSuggestedActions component was provided an empty array. It requires an array of at least one item.",
+    "source": "app/src/ui/suggested-actions/dropdown-suggested-action.tsx",
+    "line": 88,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Could not find matching menu item for ",
+    "source": "app/src/ui/changes/no-changes.tsx",
+    "line": 249,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Could not find matching menu item for 'create-pull-request'",
+    "source": "app/src/ui/changes/no-changes.tsx",
+    "line": 669,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Could not find matching menu item for 'preview-pull-request'",
+    "source": "app/src/ui/changes/no-changes.tsx",
+    "line": 687,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Atom",
+    "source": "app/src/ui/tutorial/tutorial-panel.tsx",
+    "line": 139,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Ctrl",
+    "source": "app/src/ui/tutorial/tutorial-panel.tsx",
+    "line": 178,
+    "kind": "technical",
+    "category": "keyboard-shortcut",
+    "label": "快捷键"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Shift",
+    "source": "app/src/ui/tutorial/tutorial-panel.tsx",
+    "line": 178,
+    "kind": "technical",
+    "category": "keyboard-shortcut",
+    "label": "快捷键"
+  },
+  {
+    "file": "renderer.js",
+    "text": "README.md",
+    "source": "app/src/ui/tutorial/tutorial-panel.tsx",
+    "line": 193,
+    "kind": "technical",
+    "category": "file-name",
+    "label": "文件名或路径"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Git",
+    "source": "app/src/ui/tutorial/welcome.tsx",
+    "line": 30,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub",
+    "source": "app/src/ui/tutorial/welcome.tsx",
+    "line": 39,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Desktop",
+    "source": "app/src/ui/tutorial/welcome.tsx",
+    "line": 46,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": " branch-name-warning branch-name-error",
+    "source": "app/src/ui/lib/ref-name-text-box.tsx",
+    "line": 123,
+    "kind": "technical",
+    "category": "code-snippet",
+    "label": "代码片段"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Desktop",
+    "source": "app/src/ui/welcome/start.tsx",
+    "line": 36,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Arm64",
+    "source": "app/src/ui/banners/update-available.tsx",
+    "line": 77,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Enterprise",
+    "source": "app/src/ui/preferences/accounts.tsx",
+    "line": 131,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Git Credential Manager",
+    "source": "app/src/ui/preferences/advanced.tsx",
+    "line": 145,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "main",
+    "source": "app/src/ui/preferences/git.tsx",
+    "line": 384,
+    "kind": "technical",
+    "category": "identifier",
+    "label": "内部标识或技术名词"
+  },
+  {
+    "file": "renderer.js",
+    "text": "master",
+    "source": "app/src/ui/preferences/git.tsx",
+    "line": 386,
+    "kind": "technical",
+    "category": "identifier",
+    "label": "内部标识或技术名词"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Copilot",
+    "source": "app/src/ui/preferences/integrations.tsx",
+    "line": 357,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Copilot",
+    "source": "app/src/ui/lib/copilot-model-picker.tsx",
+    "line": 228,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Enterprise",
+    "source": "app/src/ui/preferences/copilot.tsx",
+    "line": 120,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Copilot",
+    "source": "app/src/ui/preferences/preferences.tsx",
+    "line": 415,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Git",
+    "source": "app/src/ui/preferences/preferences.tsx",
+    "line": 419,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Azure",
+    "source": "app/src/ui/preferences/copilot-custom-providers-dialog.tsx",
+    "line": 112,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Anthropic",
+    "source": "app/src/ui/preferences/copilot-custom-providers-dialog.tsx",
+    "line": 114,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Azure",
+    "source": "app/src/ui/copilot/edit-byok-provider-dialog.tsx",
+    "line": 199,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Anthropic",
+    "source": "app/src/ui/copilot/edit-byok-provider-dialog.tsx",
+    "line": 200,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "gpt-4o",
+    "source": "app/src/ui/copilot/edit-byok-model-dialog.tsx",
+    "line": 96,
+    "kind": "technical",
+    "category": "identifier",
+    "label": "内部标识或技术名词"
+  },
+  {
+    "file": "renderer.js",
+    "text": "llama3",
+    "source": "app/src/ui/copilot/edit-byok-model-dialog.tsx",
+    "line": 97,
+    "kind": "technical",
+    "category": "identifier",
+    "label": "内部标识或技术名词"
+  },
+  {
+    "file": "renderer.js",
+    "text": "SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace, 'Apple Color Emoji', 'Segoe UI', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    "source": "app/src/ui/get-monospace-font-family.ts",
+    "line": 5,
+    "kind": "technical",
+    "category": "code-snippet",
+    "label": "代码片段"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Unable to resolve repository creation destination",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 213,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Unable to determine repository type",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 223,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: creation failed at ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 319,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: the directory at ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 355,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": " is not valid",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 355,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: unable to initialize a Git repository at ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 366,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: unable to write README at ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 389,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": ". Only names returned from getGitIgnoreNames() can be used.",
+    "source": "app/src/ui/add-repository/gitignores.ts",
+    "line": 42,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: unable to write .gitignore file at ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 400,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: unable to write .git/description file at ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 413,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: unable to write LICENSE at ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 436,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "# Auto detect text files and perform LF normalization\n* text=auto\n",
+    "source": "app/src/ui/add-repository/git-attributes.ts",
+    "line": 10,
+    "kind": "technical",
+    "category": "code-snippet",
+    "label": "代码片段"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: unable to write .gitattributes at ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 449,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: unable to get status for ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 456,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: initial commit failed at ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 472,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "createRepository: unable to assign @",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 496,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": " to ",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 496,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "README.md",
+    "source": "app/src/ui/add-repository/create-repository.tsx",
+    "line": 707,
+    "kind": "technical",
+    "category": "file-name",
+    "label": "文件名或路径"
+  },
+  {
+    "file": "renderer.js",
+    "text": "hubot/cool-repo",
+    "source": "app/src/ui/clone-repository/clone-generic-repository.tsx",
+    "line": 45,
+    "kind": "technical",
+    "category": "file-name",
+    "label": "文件名或路径"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub",
+    "source": "app/src/ui/clone-repository/clone-repository.tsx",
+    "line": 310,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "URL",
+    "source": "app/src/ui/clone-repository/clone-repository.tsx",
+    "line": 311,
+    "kind": "technical",
+    "category": "identifier",
+    "label": "内部标识或技术名词"
+  },
+  {
+    "file": "renderer.js",
+    "text": "CloneRepository: Path validation failed. Error: ",
+    "source": "app/src/ui/clone-repository/clone-repository.tsx",
+    "line": 779,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "CloneRepository: clone failed to complete to ",
+    "source": "app/src/ui/clone-repository/clone-repository.tsx",
+    "line": 873,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "create branch",
+    "source": "app/src/ui/create-branch/create-branch-dialog.tsx",
+    "line": 397,
+    "kind": "technical",
+    "category": "fragment",
+    "label": "不完整的半句"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Copilot",
+    "source": "app/src/ui/copilot-app/copilot-app-not-found-dialog.tsx",
+    "line": 22,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Desktop",
+    "source": "app/src/ui/about/about.tsx",
+    "line": 270,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Couldn't get the repository's description",
+    "source": "app/src/ui/publish-repository/publish.tsx",
+    "line": 153,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Couldn't parse licenses!",
+    "source": "app/src/ui/acknowledgements/acknowledgements.tsx",
+    "line": 55,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Desktop",
+    "source": "app/src/ui/acknowledgements/acknowledgements.tsx",
+    "line": 124,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub",
+    "source": "app/src/ui/acknowledgements/acknowledgements.tsx",
+    "line": 127,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "support@github.com",
+    "source": "app/src/ui/terms-and-conditions/terms-and-conditions.tsx",
+    "line": 227,
+    "kind": "technical",
+    "category": "identifier",
+    "label": "内部标识或技术名词"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Git LFS",
+    "source": "app/src/ui/lfs/initialize-lfs.tsx",
+    "line": 65,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Git LFS",
+    "source": "app/src/ui/changes/oversized-files-warning.tsx",
+    "line": 48,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "stash and checkout",
+    "source": "app/src/ui/stash-changes/stash-and-switch-branch-dialog.tsx",
+    "line": 149,
+    "kind": "technical",
+    "category": "fragment",
+    "label": "不完整的半句"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Fork creation through API failed (",
+    "source": "app/src/ui/forks/create-fork-dialog.tsx",
+    "line": 71,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "create tag",
+    "source": "app/src/ui/create-tag/create-tag-dialog.tsx",
+    "line": 158,
+    "kind": "technical",
+    "category": "fragment",
+    "label": "不完整的半句"
+  },
+  {
+    "file": "renderer.js",
+    "text": "ConflictsDialog: onSubmit failed",
+    "source": "app/src/ui/multi-commit-operation/dialog/conflicts-dialog.tsx",
+    "line": 137,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "ConflictsDialog: onAbort failed",
+    "source": "app/src/ui/multi-commit-operation/dialog/conflicts-dialog.tsx",
+    "line": 153,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Copilot",
+    "source": "app/src/ui/multi-commit-operation/dialog/copilot-resolution-helpers.ts",
+    "line": 14,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "] - Invalid state - ",
+    "source": "app/src/ui/multi-commit-operation/base-multi-commit-operation.tsx",
+    "line": 110,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": " ended during ",
+    "source": "app/src/ui/multi-commit-operation/base-multi-commit-operation.tsx",
+    "line": 110,
+    "kind": "technical",
+    "category": "fragment",
+    "label": "不完整的半句"
+  },
+  {
+    "file": "renderer.js",
+    "text": " account on",
+    "source": "app/src/ui/invalidated-token/invalidated-token.tsx",
+    "line": 32,
+    "kind": "technical",
+    "category": "fragment",
+    "label": "不完整的半句"
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Copilot",
+    "source": "app/src/ui/copilot/copilot-disclaimer.tsx",
+    "line": 40,
+    "kind": "technical",
+    "category": "product-name",
+    "label": "产品名"
+  },
+  {
+    "file": "renderer.js",
+    "text": "App ready time: ",
+    "source": "app/src/ui/app.tsx",
+    "line": 362,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Load time: ",
+    "source": "app/src/ui/app.tsx",
+    "line": 363,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Renderer ready time: ",
+    "source": "app/src/ui/app.tsx",
+    "line": 364,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Could not determine repository type",
+    "source": "app/src/ui/app.tsx",
+    "line": 1260,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "#repository-sidebar button.commit-button",
+    "source": "app/src/ui/app.tsx",
+    "line": 1518,
+    "kind": "technical",
+    "category": "code-snippet",
+    "label": "代码片段"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Attempted to open a popup of type '",
+    "source": "app/src/ui/app.tsx",
+    "line": 1639,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "' without an Id",
+    "source": "app/src/ui/app.tsx",
+    "line": 1639,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Tip is not in a valid state, which is required to start the cherry-pick flow",
+    "source": "app/src/ui/app.tsx",
+    "line": 4264,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "ResizeObserver loop completed with undelivered notifications.",
+    "source": "app/src/ui/lib/uncaught-exception.ts",
+    "line": 8,
+    "kind": "technical",
+    "category": "code-snippet",
+    "label": "代码片段"
+  },
+  {
+    "file": "renderer.js",
+    "text": "ResizeObserver loop limit exceeded",
+    "source": "app/src/ui/lib/uncaught-exception.ts",
+    "line": 9,
+    "kind": "technical",
+    "category": "code-snippet",
+    "label": "代码片段"
+  },
+  {
+    "file": "renderer.js",
+    "text": "\n    at ",
+    "source": "app/src/ui/lib/uncaught-exception.ts",
+    "line": 89,
+    "kind": "technical",
+    "category": "identifier",
+    "label": "内部标识或技术名词"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Uncaught exception",
+    "source": "app/src/ui/index.tsx",
+    "line": 133,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Error",
+    "source": "app/src/ui/lib/uncaught-exception.ts",
+    "line": 158,
+    "kind": "technical",
+    "category": "error-record",
+    "label": "报错信息"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Database",
+    "source": "app/src/ui/index.tsx",
+    "line": 264,
+    "kind": "technical",
+    "category": "single-word",
+    "label": "孤立的单个词"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Unable to parse Push Protection secret locations",
+    "source": "app/src/ui/secret-scanning/extract-secret-scanning-results.ts",
+    "line": 25,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "Unable to parse an HTTPS Push Protection bypass URL",
+    "source": "app/src/ui/secret-scanning/extract-secret-scanning-results.ts",
+    "line": 34,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "request an exemption",
+    "source": "app/src/ui/secret-scanning/extract-secret-scanning-results.ts",
+    "line": 65,
+    "kind": "technical",
+    "category": "fragment",
+    "label": "不完整的半句"
+  },
+  {
+    "file": "renderer.js",
+    "text": "URL action ",
+    "source": "app/src/ui/index.tsx",
+    "line": 393,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  },
+  {
+    "file": "renderer.js",
+    "text": "CLI action ",
+    "source": "app/src/ui/index.tsx",
+    "line": 399,
+    "kind": "technical",
+    "category": "log-record",
+    "label": "日志记录"
+  }
+]
