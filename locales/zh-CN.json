@@ -13379,13 +13379,6 @@
       ]
     },
     {
-      "text": "request an exemption",
-      "translation": "申请例外",
-      "sources": [
-        "app/src/ui/dispatcher/error-handlers.ts"
-      ]
-    },
-    {
       "text": "and",
       "translation": "和",
       "sources": [
