@@ -99,6 +99,32 @@ function patch(source, mapFile, dictionary) {
   return { result, occurrences, applied: [...applied.values()], pending: [...pending.values()] }
 }
 
+// dist 只保留最新两个版本，更旧的解包目录和压缩包一起清理。
+function pruneOldVersions(output, currentVersion) {
+  const outputDir = path.resolve(output)
+  if (!fs.existsSync(outputDir)) return
+  const versionOf = name => {
+    const match = /^app-(\d+\.\d+\.\d+)(?:-.*)?$/.exec(name)
+    return match ? match[1] : null
+  }
+  const versions = new Set()
+  for (const name of fs.readdirSync(outputDir)) {
+    const version = versionOf(name)
+    if (version) versions.add(version)
+  }
+  const ordered = [...new Set([currentVersion, ...[...versions].sort(compareVersions).reverse()])]
+  const keep = new Set(ordered.slice(0, 2))
+  for (const name of fs.readdirSync(outputDir)) {
+    const version = versionOf(name)
+    if (version && !keep.has(version)) {
+      fs.rmSync(path.join(outputDir, name), { recursive: true, force: true })
+      continue
+    }
+    const zip = /^GitHubDesktop-(\d+\.\d+\.\d+)-.*\.zip$/.exec(name)
+    if (zip && !keep.has(zip[1])) fs.rmSync(path.join(outputDir, name), { force: true })
+  }
+}
+
 function generate({ app, output, dictionaryPath = path.join(projectRoot, 'locales', 'zh-CN.json') }) {
   const input = resolveApp(app)
   const metadata = JSON.parse(fs.readFileSync(path.join(input, 'package.json'), 'utf8'))
@@ -142,6 +168,7 @@ function generate({ app, output, dictionaryPath = path.join(projectRoot, 'locale
   }
   console.log(`已生成 ${destination}`)
   console.log(`匹配 ${unique} 条文案，替换 ${occurrences} 处；待审核候选 ${report.pendingCandidates.length} 条。`)
+  pruneOldVersions(output, metadata.version)
   return { destination, manifest, report }
 }
 
@@ -157,4 +184,4 @@ function main() {
   generate({ app: options.app || path.join(process.env.LOCALAPPDATA || '', 'GitHubDesktop'), output: options.output || path.join(projectRoot,'dist'), dictionaryPath: options.dictionary })
 }
 if (require.main === module) { try { main() } catch (error) { console.error(`生成失败：${error.message}`); process.exitCode = 1 } }
-module.exports = { generate, patch, resolveApp, loadDictionary, compareVersions }
+module.exports = { generate, patch, resolveApp, loadDictionary, compareVersions, pruneOldVersions }
